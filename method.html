@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Method | ClientBench</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="brand" href="index.html">ClientBench<span>Minecraft client benchmarks</span></a>
+  <nav>
+    <a href="index.html">Results</a>
+    <a href="method.html" aria-current="page">Method</a>
+    <a href="contribute.html">Contribute</a>
+    <a href="about.html">About</a>
+  </nav>
+</div></header>
+
+<main><div class="wrap">
+  <h1>Method</h1>
+  <p class="lede">How every number on this site is produced. Version 0.1 (draft). Every result links back to the method version it was measured with.</p>
+
+  <h2>1. No client is modified</h2>
+  <p>We never inject code into, patch or mod any client we test. Many clients forbid tampering, and a modified client isn't what players actually run. Everything below works the same with any unmodified client.</p>
+
+  <h2>2. The server moves the camera</h2>
+  <ul>
+    <li>The client joins a local server with a fixed world save.</li>
+    <li>The player is in spectator mode and attached to an entity that follows a scripted path of keyframes (position, rotation, time).</li>
+    <li>The client smooths the movement itself, so the flight is the same on every client.</li>
+    <li>The path files and the datapack that runs them are public, so anyone can run the same flight.</li>
+  </ul>
+
+  <h2>3. Frame times are captured outside the game</h2>
+  <ul>
+    <li><b>Windows:</b> PresentMon logs the time of every frame the game presents, from outside the process.</li>
+    <li><b>Linux:</b> MangoHud frame-time logging.</li>
+    <li>We never use in-game FPS counters. Each client calculates them differently, and some smooth the number.</li>
+  </ul>
+
+  <h2>4. The world is frozen</h2>
+  <ul>
+    <li>Chunks are generated in advance and saved, so no run measures world generation.</li>
+    <li>Day/night cycle, weather, mob spawning, random ticks and fire spread are off.</li>
+    <li>Entities come from a fixed script, not natural spawning.</li>
+    <li>Each test profile ships its own <code>options.txt</code>: render distance, simulation distance, graphics mode, VSync off and no frame cap. For clients that ignore that file, there's a settings checklist with a screenshot.</li>
+  </ul>
+
+  <h2>5. Run procedure</h2>
+  <ol>
+    <li>Launch, join, and wait for the server's "ready" signal once all chunks around the player have loaded.</li>
+    <li>One warm-up pass, discarded. It absorbs Java JIT compilation and shader/texture uploads.</li>
+    <li>At least <b>5 measured passes</b>.</li>
+    <li>"Cold" tests restart the client between runs; "warm" tests don't. They're reported separately.</li>
+    <li>An environment log is recorded automatically: CPU, GPU, driver, RAM, Java version and flags, OS build and power plan.</li>
+  </ol>
+
+  <h2 id="stats">6. Definitions</h2>
+  <dl class="defs">
+    <dt>Average FPS</dt><dd>Total frames / total time. This is not the average of per-frame FPS values, which overstates performance.</dd>
+    <dt>1% low (P99)</dt><dd>The 99th-percentile frame time, converted to FPS.</dd>
+    <dt>1% low (avg)</dt><dd>The average FPS of the slowest 1% of frames. Lower than P99 by definition. We show both because different sites use different ones.</dd>
+    <dt>0.1% low</dt><dd>The 99.9th-percentile frame time, converted to FPS.</dd>
+    <dt>Stutters/min</dt><dd>Frames that take more than twice the run's median frame time, per minute.</dd>
+    <dt>Across runs</dt><dd>We report the median of all measured runs, with a 95% confidence interval for average FPS.</dd>
+    <dt>Tie</dt><dd>When two results' confidence intervals overlap, we call it a tie, not a win.</dd>
+  </dl>
+
+  <h2>7. Visual-parity check</h2>
+  <p>The camera stops at fixed checkpoints, where screenshots are taken with the HUD hidden. Each one is compared to vanilla using an image-similarity score (SSIM). Results below the threshold are marked <span class="fail">fail</span>, and the image pairs are published, so a speedup that comes from lowering visual quality is visible to everyone.</p>
+
+  <h2>8. Hardware profiles</h2>
+  <p>Results on <b>real hardware</b> are measured on that machine. <b>Estimates</b> come from constrained profiles: a powerful machine limited in cores, clock speed, power and (where the CPU supports it) cache and memory bandwidth. Each profile is calibrated against real runs on the hardware it imitates, and its remaining error is published for each metric. Estimates are always labeled as estimates.</p>
+
+  <h2>9. Combined results</h2>
+  <p>Results for a client used together with recommended mods are always listed separately from the client on its own, so no client gets credit for another mod's improvements. Runs with forced settings or other non-standard setups are labeled and hidden by default.</p>
+
+  <h2>10. Changes to this method</h2>
+  <p>The method is versioned, and every change is listed in the public repository with the reason for it. Results from different method versions are never mixed in one table.</p>
+</div></main>
+
+<footer class="site"><div class="wrap">
+  <p class="disclaimer">NOT AN OFFICIAL MINECRAFT WEBSITE. NOT APPROVED BY OR ASSOCIATED WITH MOJANG OR MICROSOFT.</p>
+  <p>ClientBench is run independently by the developer of Patchwork, who is responsible for this site. Contact: <a href="mailto:contact@clientbench.org">contact@clientbench.org</a> | <a href="about.html#privacy">Privacy</a> | <a href="about.html#corrections">Corrections</a></p>
+</div></footer>
+</body>
+</html>

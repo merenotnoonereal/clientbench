@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contribute | ClientBench</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="brand" href="index.html">ClientBench<span>Minecraft client benchmarks</span></a>
+  <nav>
+    <a href="index.html">Results</a>
+    <a href="method.html">Method</a>
+    <a href="contribute.html" aria-current="page">Contribute</a>
+    <a href="about.html">About</a>
+  </nav>
+</div></header>
+
+<main><div class="wrap">
+  <h1>Contribute</h1>
+  <p class="lede">The most valuable thing you can send us is a run on your own hardware, especially low-end machines, laptops and integrated graphics. That's where results matter most and where we have the least data.</p>
+
+  <div class="notice">
+    <strong>The harness isn't released yet</strong>
+    The one-click benchmark tool is still being built. When it's ready, it'll be linked here along with its source code.
+  </div>
+
+  <h2>Run a benchmark</h2>
+  <ol>
+    <li>Download the harness. It fetches the test world, the datapack and the settings profile.</li>
+    <li>Launch the client you want to test, the way you normally would.</li>
+    <li>Join the local test server the harness starts. The flight runs by itself: one warm-up, then the measured runs.</li>
+    <li>The harness builds an upload bundle: raw frame times, a hardware summary and hashes of the checkpoint screenshots.</li>
+    <li>Review the bundle, then submit it.</li>
+  </ol>
+
+  <h2>What a submission contains</h2>
+  <ul>
+    <li>CPU and GPU model, RAM size, driver version, OS version, Java version.</li>
+    <li>Raw frame-time logs.</li>
+    <li>Checkpoint screenshots with the HUD hidden. No usernames, chat or skins.</li>
+  </ul>
+  <p><b>Never included:</b> your username, hardware serial numbers, your PC's name, file paths, or a list of the other programs you run.</p>
+  <p>Submissions are published, so you can see exactly what the bundle contains before you send it. You can ask for your submission to be deleted at any time.</p>
+
+  <h2>How submissions are checked</h2>
+  <ul>
+    <li>The frame count matches the length of the flight.</li>
+    <li>The environment log matches the hardware you reported.</li>
+    <li>The screenshots pass the visual-parity check.</li>
+    <li>The result isn't an extreme outlier compared with other runs on the same hardware.</li>
+  </ul>
+  <p>Runs with forced settings or other non-standard setups are accepted, but listed separately.</p>
+
+  <h2>Improve the method</h2>
+  <p>The method, scripts and test worlds are open source. If you think a test is unfair to a client, open an issue with your reasoning. Disagreements are handled in public, and changes are versioned.</p>
+</div></main>
+
+<footer class="site"><div class="wrap">
+  <p class="disclaimer">NOT AN OFFICIAL MINECRAFT WEBSITE. NOT APPROVED BY OR ASSOCIATED WITH MOJANG OR MICROSOFT.</p>
+  <p>ClientBench is run independently by the developer of Patchwork, who is responsible for this site. Contact: <a href="mailto:contact@clientbench.org">contact@clientbench.org</a> | <a href="about.html#privacy">Privacy</a> | <a href="about.html#corrections">Corrections</a></p>
+</div></footer>
+</body>
+</html>

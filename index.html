@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ClientBench: Minecraft client benchmarks</title>
+<meta name="description" content="Open, reproducible FPS and frame-time benchmarks for Minecraft: Java Edition clients. Raw data for every result.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="brand" href="index.html">ClientBench<span>Minecraft client benchmarks</span></a>
+  <nav>
+    <a href="index.html" aria-current="page">Results</a>
+    <a href="method.html">Method</a>
+    <a href="contribute.html">Contribute</a>
+    <a href="about.html">About</a>
+  </nav>
+</div></header>
+
+<main><div class="wrap">
+  <h1>Which Minecraft client is actually fastest?</h1>
+  <p class="lede">Open, repeatable benchmarks for Java Edition clients. Every client runs the same world and the same camera path, and frame times are captured outside the game. Every result comes with its raw data.</p>
+
+  <div class="notice">
+    <strong>Disclosure</strong>
+    This site is run by the developer of Patchwork, one of the clients tested here. That's why everything is public: the method, the test worlds, the scripts and the raw data. If you can't reproduce a result, <a href="about.html#corrections">report it</a> and we'll correct it publicly.
+  </div>
+
+  <div class="grid3">
+    <div class="card"><h3>Same test for every client</h3><p>The server moves the camera, so every client follows an identical path with nothing modified or injected.</p></div>
+    <div class="card"><h3>Frame times, not just FPS</h3><p>1% lows, 0.1% lows and stutter counts, with both common 1% low definitions shown side by side.</p></div>
+    <div class="card"><h3>Same picture</h3><p>Screenshots are compared against vanilla, so gains from lowering visual quality get flagged.</p></div>
+  </div>
+
+  <h2 id="leaderboard">Results</h2>
+  <div class="controls">
+    <label>Scene <select id="scene"></select></label>
+    <label>Hardware <select id="hardware"></select></label>
+    <label style="flex-direction:row;align-items:center;gap:6px;color:var(--fg)"><input type="checkbox" id="overrides"> Include non-standard setups</label>
+  </div>
+  <p class="muted" id="scene-desc" style="margin:0 0 4px;font-size:14px"></p>
+  <p class="muted" id="hw-note" style="margin:0 0 12px;font-size:14px"></p>
+  <div class="tablebox" id="results"></div>
+  <p class="legend">
+    Median of all measured runs, warm-up excluded. Average FPS shows its 95% confidence interval.
+    <b>Tie</b> means the interval overlaps with the top result, so the difference isn't meaningful.
+    Click a column to sort. All definitions are on the <a href="method.html#stats">Method page</a>.
+    Method version <span id="method-version"></span> | Last updated <span id="updated"></span>.
+  </p>
+</div></main>
+
+<footer class="site"><div class="wrap">
+  <p class="disclaimer">NOT AN OFFICIAL MINECRAFT WEBSITE. NOT APPROVED BY OR ASSOCIATED WITH MOJANG OR MICROSOFT.</p>
+  <p>ClientBench is run independently by the developer of Patchwork, who is responsible for this site. Contact: <a href="mailto:contact@clientbench.org">contact@clientbench.org</a> | <a href="about.html#privacy">Privacy</a> | <a href="about.html#corrections">Corrections</a></p>
+</div></footer>
+
+<script src="data/results.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
