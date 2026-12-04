@@ -3,7 +3,7 @@ from pathlib import Path
 H = Path(__file__).parent; OUT = H / "runs"; label, scene = sys.argv[1:3]
 BENCH = Path(r"F:\patchworkclient\java speedup\bench")
 SAVE = Path(os.environ["APPDATA"]) / "mcl/instances/ClientBench/saves/bench-scene"
-WORLDS = {"particles": "crowd-world", "crowd": "crowd-world", "npc": "npc-world", "entity": "entity-world", "ground": "ground-world-pregen"}
+WORLDS = {"particles": "crowd-world", "crowd": "crowd-world", "npc": "npc-world", "entity": "entity-world", "ground": "ground-world-pregen", "worldgen": "worldgen-world"}
 PARTICLES = """scoreboard objectives add bench_t dummy
 execute as @a[tag=!route] run time set 6000
 execute as @a[tag=!route] run weather clear
@@ -39,6 +39,15 @@ try:
         if "joined the game" in log.read_text(encoding="utf8", errors="replace"): break
     else: sys.exit("never joined the world")
     print(ps("-File", str(H / "focus.ps1"), "-id", pid))
+    if scene == "worldgen":
+        for _ in range(500):
+            time.sleep(1); txt = log.read_text(encoding="utf8", errors="replace")
+            if "World generation finished" in txt: break
+        res = list(dict.fromkeys(re.findall("World generation (?:warm-up|run)[^<]*? ms[)]", txt))); print(*res, sep=chr(10))
+        (OUT / f"{label}.worldgen.txt").write_text(chr(10).join(res)); sys.exit(0 if len(res) == 6 else 1)
+    if os.environ.get("PW_CAPTURE") == "presentmon":
+        r = subprocess.run(["powershell", "-NoProfile", "-ExecutionPolicy", "Bypass", "-File", str(H / "measure.ps1"), "-Label", label, "-Id", pid, "-Now", "-Out", str(OUT / "presentmon")], capture_output=True, text=True, creationflags=NOWIN)
+        print(r.stdout.strip(), r.stderr.strip()[-300:]); print(ps("-File", str(H / "shot.ps1"), "-id", pid, "-out", str(OUT / f"{label}.png"))); sys.exit(r.returncode)
     r = subprocess.run([str(ns["JAVA"]), "-cp", str(H / "sampler"), "Attach", pid, str(H / "sampler/hubagent.jar"), str(frames)], capture_output=True, text=True, creationflags=NOWIN)
     t = time.time(); print("sampler", r.stdout.strip() or r.stderr.strip()[-300:])
     (OUT / f"{label}.json").write_text(json.dumps({"loops": [t + 25 - 17], "end": 0}))

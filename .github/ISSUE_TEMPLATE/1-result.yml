@@ -38,6 +38,7 @@ body:
         - NPC
         - Entity stress
         - Particles
+        - World generation
         - Other (describe below)
     validations:
       required: true

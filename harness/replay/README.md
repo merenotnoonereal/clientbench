@@ -25,3 +25,7 @@ Other players' names, account IDs, skins and chat have been removed. Text on scr
 - The recorder is in `netrec`. It only listens, and it isn't needed to play the recording.
 - Mods that read the scoreboard or item text can behave differently, because that text is blanked.
 - Players show default skins.
+
+## License
+
+The code is under the [MIT License](../LICENSE). The license doesn't cover the recording, which shows Hypixel's map.
