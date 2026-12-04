@@ -1,6 +1,6 @@
 # ClientBench capture harness
 
-How the capture script works. This is the plan the harness is being built to; the scripts in `reference/` are the working scripts the method grew out of. They have one PC's folders written into them and depend on launch and replay tools that aren't public, so read them as reference, not as something to run.
+How the capture script works. This is the plan the harness is being built to; the scripts in `reference/` are the working scripts the method grew out of. They have one PC's folders written into them and need the game clients to be installed already, so read them as reference, not as something to run. The replay tools in `replay/` do run on other PCs.
 ## What it does, in one paragraph
 
 The harness starts a local Minecraft server with the test world and the ClientBench datapack, then starts PresentMon on the client's process. The player joins `localhost` with whatever client they're testing. The datapack flies the camera: one warm-up pass, then 5 measured passes, writing a marker line to the server console at the start and end of each. The harness stamps each marker with the same clock PresentMon uses, cuts the frame log at the markers, computes the numbers, checks the run is valid, and builds a zip the player can review and attach to the GitHub submission form.
