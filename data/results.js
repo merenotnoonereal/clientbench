@@ -10,7 +10,7 @@ window.CLIENTBENCH = {
     { id: "crowd", name: "Crowd", description: "100 armored zombies and 100 armor stands, all named, in front of the camera." },
     { id: "npc", name: "NPC", description: "100 armored player-model mannequins and 100 armor stands, like a server lobby." },
     { id: "entity-stress", name: "Entity stress", description: "A fixed timeline of entity scenes." },
-    { id: "particles", name: "Particles", description: "The crowd scene with several particle types every tick." }
+    { id: "particles", name: "Particles", description: "Several particle types every tick, in front of a fixed camera." }
   ],
 
   hardware: [

@@ -144,6 +144,6 @@ Each scene is a world save with a datapack, downloadable from the [test worlds r
 | crowd | 100 frozen armored zombies and 100 armored armor stands, all named, in front of the camera. |
 | npc | 100 armored mannequins (player models, like server NPCs) and 100 armor stands, all named. |
 | entity-stress | A fixed timeline of entity scenes with a fixed camera. |
-| particles | The crowd world with flame, smoke, crit, enchant, witch, end rod and dust particles every tick. |
+| particles | Flame, smoke, crit, enchant, witch, end rod and dust particles every tick, in front of a fixed camera. |
 
 These worlds currently move the camera by teleporting the player every tick. They'll switch to the marker-based camera described above once that datapack is done, and the method version will go up.
