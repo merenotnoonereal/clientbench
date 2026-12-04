@@ -27,7 +27,7 @@ else:
     saved.write_text(json.dumps(a, indent=1), encoding="utf8")
 
 a[a.index("--width") + 1], a[a.index("--height") + 1] = sys.argv[1:3]
-a += ["--quickPlayMultiplayer", "127.0.0.1:25599"]
+a += ["--quickPlaySingleplayer", os.environ["PW_WORLD"]] if "PW_WORLD" in os.environ else ["--quickPlayMultiplayer", "127.0.0.1:25599"]
 cp = a[a.index("-cp") + 1].split(";")
 missing = [p for p in [a[0], *cp] if not Path(p).exists()]
 assert not missing, f"missing files: {missing[:5]}"

@@ -2,22 +2,9 @@ import ctypes, json, os, re, shutil, subprocess, sys, time
 from pathlib import Path
 H = Path(__file__).parent; OUT = H / "runs"; label, scene = sys.argv[1:3]
 BENCH = Path(r"F:\patchworkclient\java speedup\bench")
-SAVE = Path(os.environ["APPDATA"]) / "mcl/instances/ClientBench/saves/bench-scene"
-WORLDS = {"particles": "crowd-world", "crowd": "crowd-world", "npc": "npc-world", "entity": "entity-world", "ground": "ground-world-pregen", "worldgen": "worldgen-world"}
-PARTICLES = """scoreboard objectives add bench_t dummy
-execute as @a[tag=!route] run time set 6000
-execute as @a[tag=!route] run weather clear
-execute as @a[tag=!route] run gamemode spectator @s
-execute as @a[tag=!route] run tp @s 0 160 0 -90 10
-tag @a[tag=!route] add route
-particle minecraft:flame 12 158 0 5 3 5 0.02 300 force
-particle minecraft:large_smoke 14 158 0 5 3 5 0.02 150 force
-particle minecraft:crit 10 158 0 5 3 5 0.3 300 force
-particle minecraft:enchanted_hit 10 158 0 5 3 5 0.3 200 force
-particle minecraft:witch 12 158 0 5 3 5 0.1 200 force
-particle minecraft:end_rod 12 158 0 5 3 5 0.05 100 force
-particle minecraft:dust{color:[1.0,0.2,0.2],scale:1.5} 12 158 0 5 3 5 0 200 force
-"""
+SAVE = Path(os.environ["APPDATA"]) / "mcl/instances/Hub test/saves/bench-scene"
+WORLDS = {p.name: p for p in (BENCH / "cb").iterdir()}
+WORLDS |= {"entity": WORLDS["entity-stress"], "ground": WORLDS["terrain-walk"], "worldgen": WORLDS["world-generation"]}
 frames = OUT / f"{label}.frames.txt"
 if frames.exists(): sys.exit(f"{label} already exists")
 JAVA = re.search(r'^JAVA\s*=.*$', (H / "runner.py").read_text(encoding="utf8"), re.M)[0]
@@ -29,8 +16,7 @@ busy = OUT / ".busy"; busy.touch(); ctypes.windll.kernel32.SetThreadExecutionSta
 pid = None
 try:
     if SAVE.exists(): shutil.rmtree(SAVE)
-    shutil.copytree(BENCH / WORLDS[scene], SAVE, ignore=shutil.ignore_patterns("session.lock"))
-    if scene == "particles": (SAVE / "datapacks/bench-route/data/bench/function/tick.mcfunction").write_text(PARTICLES, encoding="utf8")
+    shutil.copytree(WORLDS[scene], SAVE, ignore=shutil.ignore_patterns("session.lock"))
     r = subprocess.run([sys.executable, "-B", "-I", str(H / "launch_patchwork.py"), "2560", "1369"], capture_output=True, text=True, env={**os.environ, "PW_WORLD": "bench-scene"})
     pid = re.search(r"pid (\d+)", r.stdout); assert pid, r.stdout + r.stderr
     pid = pid[1]; log = OUT / "patchwork-game.log"

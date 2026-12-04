@@ -20,6 +20,7 @@ t, n = re.subn(r'(?m)^preferredGraphicsBackend:.*$', f'preferredGraphicsBackend:
 opt.write_text(t, encoding="utf8")
 extra = os.environ.get("PW_JVM", "")
 if extra: l, n = re.subn(r"-javaagent:", lambda m: extra + " -javaagent:", l, count=1); assert n == 1
+if os.environ.get("PW_NOCORE"): l, n = re.subn(rf"-javaagent:{re.escape(str(core))} ", "", l); assert n == 1, "Patchwork was not removed"
 join = f"--quickPlaySingleplayer {os.environ['PW_WORLD']}" if "PW_WORLD" in os.environ else "--quickPlayMultiplayer 127.0.0.1:25599"
 l += f" {join} --width {sys.argv[1]} --height {sys.argv[2]}"
 log = open(Path(__file__).parent / "runs" / "patchwork-game.log", "w")
