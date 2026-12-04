@@ -1,0 +1,34 @@
+name: Report a wrong result
+description: You followed the method and got different numbers.
+title: "[Correction] "
+labels: ["correction"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        If a published result is wrong, we want to know. Confirmed corrections are listed on the About page with what changed.
+  - type: input
+    id: result
+    attributes:
+      label: Which result
+      description: Client, scene and hardware as shown in the table.
+      placeholder: "e.g. Sodium, Overworld flight, Integrated graphics"
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: What's wrong
+      description: What the site shows, what you got, and how you got it.
+    validations:
+      required: true
+  - type: textarea
+    id: data
+    attributes:
+      label: Your raw data
+      description: Drag in your frame-time logs if you have them. Corrections with data get checked first.
+  - type: textarea
+    id: setup
+    attributes:
+      label: Your hardware and setup
+      placeholder: "CPU, GPU and driver, RAM, OS, Java version, client version"

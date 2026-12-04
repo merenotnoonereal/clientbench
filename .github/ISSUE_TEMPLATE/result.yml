@@ -1,0 +1,116 @@
+name: Submit a benchmark result
+description: Send a run from your own hardware.
+title: "[Result] "
+labels: ["submission"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for running a benchmark. Everything in this issue is public, including your GitHub username.
+
+        Don't include your Minecraft username, hardware serial numbers, your PC's name or file paths. If something like that ends up in a log, delete it before uploading.
+
+        The harness isn't released yet. Until it is, manual runs are welcome but are listed separately from harness runs.
+  - type: input
+    id: client
+    attributes:
+      label: Client and version
+      placeholder: "e.g. Patchwork 1.4.2, Sodium 0.6.0 on Fabric, vanilla"
+    validations:
+      required: true
+  - type: input
+    id: mcversion
+    attributes:
+      label: Minecraft version
+      placeholder: "e.g. 1.21.4"
+    validations:
+      required: true
+  - type: dropdown
+    id: scene
+    attributes:
+      label: Scene
+      options:
+        - Overworld flight
+        - Village and entities
+        - Low-end default
+        - Other (describe below)
+    validations:
+      required: true
+  - type: dropdown
+    id: method
+    attributes:
+      label: How was it run?
+      options:
+        - ClientBench harness
+        - Manual run following the Method page
+    validations:
+      required: true
+  - type: input
+    id: cpu
+    attributes:
+      label: CPU
+      placeholder: "e.g. Intel i5-8250U"
+    validations:
+      required: true
+  - type: input
+    id: gpu
+    attributes:
+      label: GPU and driver version
+      placeholder: "e.g. Intel UHD 620, driver 31.0.101.2125"
+    validations:
+      required: true
+  - type: input
+    id: ram
+    attributes:
+      label: RAM
+      placeholder: "e.g. 8 GB DDR4-2400, dual channel"
+    validations:
+      required: true
+  - type: input
+    id: os
+    attributes:
+      label: OS and Java version
+      placeholder: "e.g. Windows 11 23H2, Java 21.0.5"
+    validations:
+      required: true
+  - type: input
+    id: memory
+    attributes:
+      label: Memory given to Minecraft
+      placeholder: "e.g. -Xmx4G"
+  - type: dropdown
+    id: power
+    attributes:
+      label: Laptop power
+      options:
+        - Not a laptop
+        - Plugged in
+        - On battery
+  - type: textarea
+    id: settings
+    attributes:
+      label: Changes from the standard settings
+      description: Render distance, graphics mode, forced optimizations, other mods, anything that differs. Write "none" if nothing.
+    validations:
+      required: true
+  - type: textarea
+    id: data
+    attributes:
+      label: Raw data
+      description: Drag in the zip with your frame-time logs and screenshots. Results without raw data can't be published.
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: Anything else
+      description: Background programs, thermal throttling, anything odd you noticed.
+  - type: checkboxes
+    id: confirm
+    attributes:
+      label: Before you submit
+      options:
+        - label: I understand this submission and its data will be public.
+          required: true
+        - label: The logs and screenshots don't contain my username, serial numbers, PC name or file paths.
+          required: true

@@ -1,0 +1,32 @@
+name: Method feedback
+description: A test is unfair to a client, a number is measured wrong, or something is missing.
+title: "[Method] "
+labels: ["method"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Client developers are especially welcome here. Disagreements are handled in public, and accepted changes bump the method version.
+  - type: input
+    id: section
+    attributes:
+      label: Which part of the method
+      placeholder: "e.g. Scenes, 1% lows, visual parity check"
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: What's the problem
+    validations:
+      required: true
+  - type: textarea
+    id: fix
+    attributes:
+      label: What would fix it
+  - type: input
+    id: affiliation
+    attributes:
+      label: Do you work on a client?
+      description: Optional. It's fine either way, it just helps readers weigh the discussion.
+      placeholder: "e.g. maintainer of X, or no"

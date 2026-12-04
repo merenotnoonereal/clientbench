@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Ask for your data to be deleted
+    url: https://clientbench.org/about.html#privacy
+    about: Email contact@clientbench.org and we'll remove your submission. No issue needed.
+  - name: Read the method
+    url: https://clientbench.org/method.html
+    about: How runs are recorded and what each number means.
