@@ -32,13 +32,13 @@ Trim 250 ms from each end of every pass. The camera move reaches the client one 
 
 ## PresentMon
 
-- **Pin one version** of the official PresentMon from GameTechDev on GitHub (MIT license). Ship its SHA-256 and check it before running. The current `capture.ps1` uses a copy from NVIDIA's FrameView SDK that other people won't have, and tries four flag combinations because it doesn't know which version it has. Pinning removes both problems.
+- **Pin one version** of the official PresentMon from GameTechDev on GitHub (MIT license). Ship its SHA-256 and check it before running. `measure.ps1` already does this.
 - **Target the PID, never `javaw.exe` by name.** The local server is also Java, and so are some launchers. Find the client's PID by looking for the Java process that owns a visible window and is presenting frames. Pass it with `--process_id`.
 - Flags: `--process_id <pid> --output_file <run>\frames.csv --qpc_time --no_console_stats --session_name clientbench --stop_existing_session --terminate_on_proc_exit`. Use `--v1_metrics` if the pinned version supports it, so the column names stay stable.
 - Frame time is the time between presents (`MsBetweenPresents`). Read columns by header name, never by position.
 - Also keep `SyncInterval`, `PresentMode`, `AllowsTearing` and `Dropped` for the validity checks.
 - **Admin rights or the "Performance Log Users" group** are needed. Check first and say so plainly, instead of failing with an empty file.
-- Stop it with `--terminate_existing_session` on the same session name, like `capture.ps1` does.
+- Stop it with `--terminate_existing_session` on the same session name, or let `--timed` end it, like `measure.ps1` does.
 
 ## Numbers (must match the Method page)
 
@@ -137,14 +137,14 @@ Each scene is a world save with a datapack, downloadable from the [test worlds r
 
 | Scene | What it measures |
 |---|---|
-| terrain-flight | Spectator flying along +x at 20 blocks per second, y=160, over pregenerated terrain. Chunk rendering. |
-| terrain-walk | Spectator walking on the surface along +x at 10 blocks per second. Terrain close up. |
-| standing-still | Spectator standing still at spawn. A baseline with no camera movement. |
-| sky | Spectator hovering at y=1000. The fixed cost of everything that isn't terrain. |
-| crowd | 100 frozen armored zombies and 100 armored armor stands, all named, in front of the camera. |
-| npc | 100 armored mannequins (player models, like server NPCs) and 100 armor stands, all named. |
-| entity-stress | A fixed timeline of entity scenes with a fixed camera. |
+| terrain-flight | Spectator flying along +x at 20 blocks per second, y=160, over finished terrain. Chunk rendering. |
+| terrain-walk | Spectator moving along the surface along +x at 10 blocks per second. Terrain close up. |
+| standing-still | Spectator looking at finished terrain without moving. |
+| sky | Spectator in empty sky with no terrain at all. |
+| crowd | 100 frozen armored zombies and 100 armored armor stands, all named. No terrain. |
+| npc | 100 armored mannequins (player models, like server NPCs) and 100 armor stands, all named. No terrain. |
+| entity-stress | 500 named armor stands the whole time. No terrain. |
 | world-generation | Times how fast new chunks are made: a warm-up and 5 runs of 1024 chunks each. Results appear in chat. |
-| particles | Flame, smoke, crit, enchant, witch, end rod and dust particles every tick, in front of a fixed camera. |
+| particles | Flame, smoke, crit, enchant, witch, end rod and dust particles every tick. No terrain or mobs. |
 
 These worlds currently move the camera by teleporting the player every tick. They'll switch to the marker-based camera described above once that datapack is done, and the method version will go up.

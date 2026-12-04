@@ -12,6 +12,8 @@
     hwSel.add(new Option(h.name + (h.kind === "estimate" ? " (estimate)" : ""), h.id));
   });
 
+  if (D.results.length) hwSel.value = D.results[0].hardware;
+
   var cols = [
     { key: "client", label: "Client" },
     { key: "avgFps", label: "Avg FPS", num: true },
@@ -53,31 +55,34 @@
       return sortDir * ((x == null ? -Infinity : x) - (y == null ? -Infinity : y));
     });
 
+    var unit = (D.scenes.filter(function (s) { return s.id === scene; })[0] || {}).unit;
+    var shown = unit ? cols.filter(function (c) { return ["client", "avgFps", "runs", "raw"].indexOf(c.key) >= 0; }) : cols;
     var best = rows.slice().sort(function (a, b) { return b.avgFps - a.avgFps; })[0];
 
-    var html = "<table><thead><tr>" + cols.map(function (c) {
+    var html = "<table><thead><tr>" + shown.map(function (c) {
       var s = c.key === sortKey ? ' aria-sort="' + (sortDir < 0 ? "descending" : "ascending") + '"' : "";
-      return '<th data-key="' + c.key + '"' + s + ">" + c.label + "</th>";
+      return '<th data-key="' + c.key + '"' + s + ">" + (unit && c.key === "avgFps" ? unit : c.label) + "</th>";
     }).join("") + "</tr></thead><tbody>";
 
     rows.forEach(function (r) {
       var tie = r !== best && r.avgFpsCI && best.avgFpsCI && r.avgFpsCI[0] <= best.avgFpsCI[1] && best.avgFpsCI[0] <= r.avgFpsCI[1];
       var ci = r.avgFpsCI ? '<span class="sub">' + fmt(r.avgFpsCI[0]) + "-" + fmt(r.avgFpsCI[1]) + "</span>" : "";
-      html += "<tr>" +
-        "<td>" + esc(r.client) +
+      var cells = {
+        client: "<td>" + esc(r.client) +
           (r.selfMade ? '<span class="tag self" title="Made by this site\'s maintainer">maintainer\'s client</span>' : "") +
           (tie ? '<span class="tag tie" title="Confidence intervals overlap with the top result">tie</span>' : "") +
           (r.overrides ? '<span class="tag">overrides</span>' : "") +
-          '<span class="sub">' + esc(r.clientVersion) + " | MC " + esc(r.mcVersion) + " | " + esc(r.loader || "") + "</span></td>" +
-        '<td class="num">' + fmt(r.avgFps) + ci + "</td>" +
-        '<td class="num">' + fmt(r.low1P99) + "</td>" +
-        '<td class="num">' + fmt(r.low1Avg) + "</td>" +
-        '<td class="num">' + fmt(r.low01) + "</td>" +
-        '<td class="num">' + fmt(r.stuttersPerMin, 2) + "</td>" +
-        '<td class="num">' + fmt(r.runs, 0) + "</td>" +
-        '<td class="' + esc(r.parity) + '">' + esc(r.parity || "pending") + "</td>" +
-        "<td>" + (r.raw ? '<a href="' + esc(r.raw) + '">raw</a>' : "-") + "</td>" +
-        "</tr>";
+          '<span class="sub">' + esc(r.clientVersion) + " | MC " + esc(r.mcVersion) + " | " + esc(r.loader || "") + "</span></td>",
+        avgFps: '<td class="num">' + fmt(r.avgFps) + ci + "</td>",
+        low1P99: '<td class="num">' + fmt(r.low1P99) + "</td>",
+        low1Avg: '<td class="num">' + fmt(r.low1Avg) + "</td>",
+        low01: '<td class="num">' + fmt(r.low01) + "</td>",
+        stuttersPerMin: '<td class="num">' + fmt(r.stuttersPerMin, 2) + "</td>",
+        runs: '<td class="num">' + fmt(r.runs, 0) + "</td>",
+        parity: '<td class="' + esc(r.parity) + '">' + esc(r.parity || "pending") + "</td>",
+        raw: "<td>" + (r.raw ? '<a href="' + esc(r.raw) + '">raw</a>' : "-") + "</td>"
+      };
+      html += "<tr>" + shown.map(function (c) { return cells[c.key]; }).join("") + "</tr>";
     });
     root.innerHTML = html + "</tbody></table>";
 

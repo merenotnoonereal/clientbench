@@ -41,7 +41,7 @@
     <li><a href="https://github.com/merenotnoonereal/clientbench/tree/main/harness/replay"><b>Hub replay</b></a> for Minecraft 26.3: a recorded SkyBlock Hub session that plays back the same way to any client, with instructions and source code.</li>
     <li><a href="https://github.com/merenotnoonereal/clientbench/blob/main/harness/CAPTURE.md"><b>Capture harness spec</b></a>: how frame times are recorded, cut, checked and bundled.</li>
   </ul>
-  <p>Until the harness is out, you can run a world by hand: open it in single-player, set VSync off and no frame limit, and record frame times with <a href="https://github.com/GameTechDev/PresentMon">PresentMon</a>. Submit it as a manual run.</p>
+  <p>Until the harness is out, you can run a world by hand with the same script used for the published results. Download <a href="https://github.com/merenotnoonereal/clientbench/blob/main/harness/measure.ps1">measure.ps1</a>, set VSync off and no frame limit, and run <code>powershell -ExecutionPolicy Bypass -File measure.ps1 -Label myclient-crowd</code> as administrator. Open the test world in single-player, press F9, and don't touch anything until it's done. Repeat until you have 5 valid runs, unzipping a fresh copy of the world each time, and submit them as a manual run.</p>
 
   <h2>Run a benchmark</h2>
   <ol>

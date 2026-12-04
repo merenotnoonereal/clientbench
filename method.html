@@ -50,18 +50,20 @@
   <h2 id="worlds">5. Test worlds</h2>
   <p>Every scene is a world save with a small datapack. They're free to download, with checksums, from the <a href="https://github.com/merenotnoonereal/clientbench/releases/tag/worlds-26.3">test worlds release</a> (Minecraft 26.3).</p>
   <ul>
-    <li><b>Terrain flight:</b> flying over pregenerated terrain at 20 blocks per second. Chunk rendering.</li>
-    <li><b>Terrain walk:</b> walking along the surface at 10 blocks per second.</li>
-    <li><b>Standing still:</b> no camera movement. A baseline.</li>
-    <li><b>Sky:</b> hovering at y=1000. The fixed cost of everything that isn't terrain.</li>
-    <li><b>Crowd:</b> 100 armored zombies and 100 armor stands, all named.</li>
-    <li><b>NPC:</b> 100 armored player-model mannequins, like server NPCs, and 100 armor stands.</li>
-    <li><b>Entity stress:</b> a fixed timeline of entity scenes.</li>
-    <li><b>Particles:</b> several particle types every tick, in front of a fixed camera.</li>
+    <li><b>Terrain flight:</b> flying over finished terrain at 20 blocks per second. Chunk rendering.</li>
+    <li><b>Terrain walk:</b> moving along the surface at 10 blocks per second.</li>
+    <li><b>Standing still:</b> looking at finished terrain without moving.</li>
+    <li><b>Sky:</b> empty sky with no terrain at all. The fixed cost of everything else.</li>
+    <li><b>Crowd:</b> 100 armored zombies and 100 armor stands, all named. No terrain.</li>
+    <li><b>NPC:</b> 100 armored player-model mannequins, like server NPCs, and 100 armor stands. No terrain.</li>
+    <li><b>Entity stress:</b> 500 named armor stands the whole time. No terrain.</li>
+    <li><b>Particles:</b> several particle types every tick. No terrain or mobs.</li>
     <li><b>World generation:</b> times how fast new chunks are made, with a warm-up and 5 runs of 1,024 chunks each. The world shows the results in chat as chunks per second. Leave the game alone until it says it's finished, about 3 minutes.</li>
   </ul>
   <p>There is also a <a href="https://github.com/merenotnoonereal/clientbench/tree/main/harness/replay">Hub replay</a>: a recorded session from a busy server, played back on your own PC with the same players and camera path for every client. Other players' names, account IDs, skins and chat have been removed.</p>
   <p>For now these worlds move the camera by teleporting the player each tick. They'll move to the server-driven camera in section 2 when it's finished, and the method version will change. How frame times are captured and checked is written up in the <a href="https://github.com/merenotnoonereal/clientbench/blob/main/harness/CAPTURE.md">capture harness spec</a>.</p>
+
+  <p><b>How the first results were measured:</b> the client opens the test world in single-player. After 25 seconds, <a href="https://github.com/merenotnoonereal/clientbench/blob/main/harness/measure.ps1">measure.ps1</a> records 60 seconds of frame times with PresentMon. The game restarts for every run, so these are cold tests, and clients take turns. Render distance and simulation distance are 32, brightness is 50%, VSync is off and there is no frame limit. Each client keeps its default mods and look. The visual check in section 8 hasn't been done yet, so these results show "pending".</p>
 
   <h2>6. Run procedure</h2>
   <ol>
