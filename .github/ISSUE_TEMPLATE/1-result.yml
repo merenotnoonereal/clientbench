@@ -41,8 +41,8 @@ body:
     attributes:
       label: How was it run?
       options:
-        - ClientBench harness
         - Manual run following the Method page
+        - ClientBench harness
     validations:
       required: true
   - type: input
