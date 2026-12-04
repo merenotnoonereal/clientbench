@@ -30,9 +30,14 @@ body:
     attributes:
       label: Scene
       options:
-        - Overworld flight
-        - Village and entities
-        - Low-end default
+        - Terrain flight
+        - Terrain walk
+        - Standing still
+        - Sky
+        - Crowd
+        - NPC
+        - Entity stress
+        - Particles
         - Other (describe below)
     validations:
       required: true

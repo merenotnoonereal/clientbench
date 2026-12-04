@@ -12,7 +12,7 @@ body:
     attributes:
       label: Which result
       description: Client, scene and hardware as shown in the table.
-      placeholder: "e.g. Sodium, Overworld flight, Integrated graphics"
+      placeholder: "e.g. Sodium, Terrain flight, Integrated graphics"
     validations:
       required: true
   - type: textarea

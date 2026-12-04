@@ -47,7 +47,21 @@
     <li>Each test profile ships its own <code>options.txt</code>: render distance, simulation distance, graphics mode, VSync off and no frame cap. For clients that ignore that file, there's a settings checklist with a screenshot.</li>
   </ul>
 
-  <h2>5. Run procedure</h2>
+  <h2 id="worlds">5. Test worlds</h2>
+  <p>Every scene is a world save with a small datapack. They're free to download, with checksums, from the <a href="https://github.com/merenotnoonereal/clientbench/releases/tag/worlds-26.3">test worlds release</a> (Minecraft 26.3).</p>
+  <ul>
+    <li><b>Terrain flight:</b> flying over pregenerated terrain at 20 blocks per second. Chunk rendering.</li>
+    <li><b>Terrain walk:</b> walking along the surface at 10 blocks per second.</li>
+    <li><b>Standing still:</b> no camera movement. A baseline.</li>
+    <li><b>Sky:</b> hovering at y=1000. The fixed cost of everything that isn't terrain.</li>
+    <li><b>Crowd:</b> 100 armored zombies and 100 armor stands, all named.</li>
+    <li><b>NPC:</b> 100 armored player-model mannequins, like server NPCs, and 100 armor stands.</li>
+    <li><b>Entity stress:</b> a fixed timeline of entity scenes.</li>
+    <li><b>Particles:</b> the crowd scene with several particle types every tick.</li>
+  </ul>
+  <p>For now these worlds move the camera by teleporting the player each tick. They'll move to the server-driven camera in section 2 when it's finished, and the method version will change. How frame times are captured and checked is written up in the <a href="https://github.com/merenotnoonereal/clientbench/blob/main/harness/CAPTURE.md">capture harness spec</a>.</p>
+
+  <h2>6. Run procedure</h2>
   <ol>
     <li>Launch, join, and wait for the server's "ready" signal once all chunks around the player have loaded.</li>
     <li>One warm-up pass, discarded. It absorbs Java JIT compilation and shader/texture uploads.</li>
@@ -56,7 +70,7 @@
     <li>An environment log is recorded automatically: CPU, GPU, driver, RAM, Java version and flags, OS build and power plan.</li>
   </ol>
 
-  <h2 id="stats">6. Definitions</h2>
+  <h2 id="stats">7. Definitions</h2>
   <dl class="defs">
     <dt>Average FPS</dt><dd>Total frames / total time. This is not the average of per-frame FPS values, which overstates performance.</dd>
     <dt>1% low (P99)</dt><dd>The 99th-percentile frame time, converted to FPS.</dd>
@@ -67,16 +81,16 @@
     <dt>Tie</dt><dd>When two results' confidence intervals overlap, we call it a tie, not a win.</dd>
   </dl>
 
-  <h2>7. Visual-parity check</h2>
+  <h2>8. Visual-parity check</h2>
   <p>The camera stops at fixed checkpoints, where screenshots are taken with the HUD hidden. Each one is compared to vanilla using an image-similarity score (SSIM). Results below the threshold are marked <span class="fail">fail</span>, and the image pairs are published, so a speedup that comes from lowering visual quality is visible to everyone.</p>
 
-  <h2>8. Hardware profiles</h2>
+  <h2>9. Hardware profiles</h2>
   <p>Results on <b>real hardware</b> are measured on that machine. <b>Estimates</b> come from constrained profiles: a powerful machine limited in cores, clock speed, power and (where the CPU supports it) cache and memory bandwidth. Each profile is calibrated against real runs on the hardware it imitates, and its remaining error is published for each metric. Estimates are always labeled as estimates.</p>
 
-  <h2>9. Combined results</h2>
+  <h2>10. Combined results</h2>
   <p>Results for a client used together with recommended mods are always listed separately from the client on its own, so no client gets credit for another mod's improvements. Runs with forced settings or other non-standard setups are labeled and hidden by default.</p>
 
-  <h2>10. Changes to this method</h2>
+  <h2>11. Changes to this method</h2>
   <p>The method is versioned, and every change is listed in the public repository with the reason for it. Results from different method versions are never mixed in one table.</p>
 </div></main>
 

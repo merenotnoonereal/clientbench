@@ -3,9 +3,14 @@ window.CLIENTBENCH = {
   updated: null,
 
   scenes: [
-    { id: "overworld-flight", name: "Overworld flight", description: "Scripted camera flight over pregenerated terrain at 16 chunks. Mostly measures chunk rendering." },
-    { id: "village-entities", name: "Village and entities", description: "Slow pass through a village with a fixed set of villagers and mobs. Measures entity and block-entity rendering." },
-    { id: "low-end-default", name: "Low-end default", description: "8 chunks, default settings, short flight. The scene most players' real experience looks like." }
+    { id: "terrain-flight", name: "Terrain flight", description: "Flying over pregenerated terrain at 20 blocks per second. Mostly measures chunk rendering." },
+    { id: "terrain-walk", name: "Terrain walk", description: "Walking along the surface at 10 blocks per second. Terrain close up." },
+    { id: "standing-still", name: "Standing still", description: "No camera movement. A baseline." },
+    { id: "sky", name: "Sky", description: "Hovering at y=1000. The fixed cost of everything that isn't terrain." },
+    { id: "crowd", name: "Crowd", description: "100 armored zombies and 100 armor stands, all named, in front of the camera." },
+    { id: "npc", name: "NPC", description: "100 armored player-model mannequins and 100 armor stands, like a server lobby." },
+    { id: "entity-stress", name: "Entity stress", description: "A fixed timeline of entity scenes." },
+    { id: "particles", name: "Particles", description: "The crowd scene with several particle types every tick." }
   ],
 
   hardware: [
