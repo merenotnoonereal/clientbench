@@ -41,7 +41,7 @@
     <li><a href="https://github.com/merenotnoonereal/clientbench/tree/main/harness/replay"><b>Hub replay</b></a> for Minecraft 26.3: a recorded SkyBlock Hub session that plays back the same way to any client, with instructions and source code.</li>
     <li><a href="https://github.com/merenotnoonereal/clientbench/blob/main/harness/CAPTURE.md"><b>Capture harness spec</b></a>: how frame times are recorded, cut, checked and bundled.</li>
   </ul>
-  <p>Until the harness is out, you can run a world by hand with the same script used for the published results. Download <a href="https://github.com/merenotnoonereal/clientbench/blob/main/harness/measure.ps1">measure.ps1</a>, set VSync off and no frame limit, and run <code>powershell -ExecutionPolicy Bypass -File measure.ps1 -Label myclient-crowd</code> as administrator. Open the test world in single-player, press F9, and don't touch anything until it's done. Repeat until you have 5 valid runs, unzipping a fresh copy of the world each time, and submit them as a manual run.</p>
+  <p>Until the harness is out, you can run a world by hand with the same script used for the published results. Download <a href="https://github.com/merenotnoonereal/clientbench/blob/main/harness/measure.ps1">measure.ps1</a>, set VSync off and no frame limit, and run <code>powershell -ExecutionPolicy Bypass -File measure.ps1 -Label myclient-crowd</code> as administrator. Open the test world in single-player, press F9, and don't touch anything until it's done. Repeat until you have 5 valid runs, unzipping a fresh copy of the world each time, and submit them as a manual run. Do the same with unmodified vanilla Minecraft on the same machine: without vanilla runs, your results are listed but can't get a score.</p>
 
   <h2>Run a benchmark</h2>
   <ol>
@@ -60,6 +60,13 @@
   </ul>
   <p><b>Never included:</b> your username, hardware serial numbers, your PC's name, file paths, or a list of the other programs you run.</p>
   <p>Submissions are published, so you can see exactly what the bundle contains before you send it. You can ask for your submission to be deleted at any time.</p>
+
+  <h2 id="listing">How your results are listed</h2>
+  <ul>
+    <li><b>Under your machine.</b> Results are filed by CPU and GPU, taken from the environment log. Submissions from the same CPU and GPU are combined into one machine, using the median for each client.</li>
+    <li><b>Against vanilla on the same machine.</b> Every submission includes vanilla runs, and each client's score compares it with that vanilla run. That's why scores from different machines can be compared and combined.</li>
+    <li><b>Next to machines of the same level.</b> How fast vanilla runs the Terrain walk scene puts your machine in a level: under 60, 60 to 144, 144 to 360, or over 360 FPS. On the leaderboard you can pick one machine, all machines at a level, or every machine.</li>
+  </ul>
 
   <h2>How submissions are checked</h2>
   <ul>

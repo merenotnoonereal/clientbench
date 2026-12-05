@@ -51,8 +51,35 @@
     return { speed: speed, lows: lows, smooth: smooth, score: Math.pow(speed, W.speed) * Math.pow(lows, W.lows) * Math.pow(smooth, W.smooth) };
   }
 
+  var LEVEL_SCENE = D.levelScene || "terrain-walk";
+  var LEVELS = D.levels || [
+    { below: 60, name: "Vanilla under 60 FPS" },
+    { below: 144, name: "Vanilla 60 to 144 FPS" },
+    { below: 360, name: "Vanilla 144 to 360 FPS" },
+    { below: null, name: "Vanilla over 360 FPS" }
+  ];
+  function hwName(h) { return h.name || (h.cpu + " + " + h.gpu); }
+  function vanillaFps(hw) {
+    var b = D.results.filter(function (r) { return r.baseline && r.hardware === hw && r.scene === LEVEL_SCENE; })[0];
+    return b ? b.avgFps : null;
+  }
+  function levelOf(hw) {
+    var v = vanillaFps(hw);
+    if (v == null) return -1;
+    for (var i = 0; i < LEVELS.length; i++) if (LEVELS[i].below == null || v < LEVELS[i].below) return i;
+    return LEVELS.length - 1;
+  }
+  function machinesWithData() {
+    return D.hardware.filter(function (h) { return D.results.some(function (r) { return r.hardware === h.id; }); });
+  }
   function hardwareList() {
-    return hwSel.value === "all" ? D.hardware.map(function (h) { return h.id; }) : [hwSel.value];
+    var v = hwSel.value;
+    if (v === "all") return machinesWithData().map(function (h) { return h.id; });
+    if (v.indexOf("level:") === 0) {
+      var i = +v.slice(6);
+      return machinesWithData().filter(function (h) { return levelOf(h.id) === i; }).map(function (h) { return h.id; });
+    }
+    return [v];
   }
   function rowsFor(hws) {
     return D.results.filter(function (r) { return hws.indexOf(r.hardware) >= 0 && (showOverrides.checked || !r.overrides); });
@@ -63,23 +90,10 @@
 
   function render() {
     var hws = hardwareList(), all = rowsFor(hws), m = find(metrics.map(function (x) { return { id: x.key, m: x }; }), metricSel.value).m;
-    var hwInfo = find(D.hardware, hwSel.value);
-    document.getElementById("hw-note").textContent = hwSel.value === "all"
-      ? "Scores from every machine combined. Each one is measured against vanilla on its own machine, so they can be pooled."
-      : hwInfo.kind === "estimate" ? "Estimate from a calibrated constrained profile. Published error: " + (hwInfo.error || "see Method") + "." : "";
+    document.getElementById("hw-note").textContent = hwNote(hws);
 
-    var clients = {}, order = [];
+    var agg = aggregate(all), clients = agg.clients, order = agg.order;
     var fpsScenes = D.scenes.filter(function (s) { return !s.unit; });
-    all.forEach(function (r) {
-      var k = clientKey(r);
-      if (!clients[k]) { clients[k] = { key: k, info: r, scenes: {}, p: { score: [], speed: [], lows: [], smooth: [] }, wins: 0 }; order.push(k); }
-      clients[k].scenes[r.hardware + "|" + r.scene] = r;
-      if (find(D.scenes, r.scene).unit) return;
-      var p = parts(r, baseFor(all, r.hardware, r.scene));
-      r._p = p;
-      if (!p) return;
-      ["score", "speed", "lows", "smooth"].forEach(function (key) { clients[k].p[key].push(p[key]); });
-    });
 
     var bests = {};
     hws.forEach(function (hw) {
@@ -94,15 +108,73 @@
       });
     });
 
+    order.sort(function (a, b) { return (clients[b][m.key] || 0) - (clients[a][m.key] || 0); });
+
+    renderMachines();
+    renderRanking(order, clients, fpsScenes.length * hws.filter(function (hw) { return all.some(function (r) { return r.hardware === hw; }); }).length, m);
+    renderMatrix(order, clients, bests, m, hws);
+    renderDetail(all.filter(function (r) { return r.scene === scene; }));
+  }
+
+  function hwNote(hws) {
+    var levelScene = find(D.scenes, LEVEL_SCENE).name;
+    if (hwSel.value === "all") return hws.length + " machines combined. Every client is scored against vanilla on its own machine, so the scores can be pooled.";
+    if (hwSel.value.indexOf("level:") === 0) return hws.length + " machines where vanilla runs " + levelScene + " at " + LEVELS[+hwSel.value.slice(6)].name.replace("Vanilla ", "") + ", combined. Every client is scored against vanilla on its own machine.";
+    var h = find(D.hardware, hws[0]), v = vanillaFps(h.id);
+    var parts = [h.cpu, h.gpu, h.ram ? h.ram + " RAM" : null].filter(Boolean).join(", ");
+    return parts + "." + (v != null ? " Vanilla runs " + levelScene + " at " + fmt(v) + " FPS here." : " No vanilla run on this machine yet.") +
+      " Results from " + fmt(h.submissions || 1, 0) + (h.submissions > 1 ? " submissions" : " submission") + "." +
+      (h.kind === "estimate" ? " Estimate from a calibrated constrained profile." : "");
+  }
+
+  function aggregate(all) {
+    var clients = {}, order = [];
+    all.forEach(function (r) {
+      var k = clientKey(r);
+      if (!clients[k]) { clients[k] = { key: k, info: r, scenes: {}, p: { score: [], speed: [], lows: [], smooth: [] }, wins: 0 }; order.push(k); }
+      clients[k].scenes[r.hardware + "|" + r.scene] = r;
+      if (find(D.scenes, r.scene).unit) return;
+      var p = parts(r, baseFor(all, r.hardware, r.scene));
+      r._p = p;
+      if (!p) return;
+      ["score", "speed", "lows", "smooth"].forEach(function (key) { clients[k].p[key].push(p[key]); });
+    });
     order.forEach(function (k) {
       var c = clients[k];
       ["score", "speed", "lows", "smooth"].forEach(function (key) { c[key] = gmean(c.p[key]); });
     });
-    order.sort(function (a, b) { return (clients[b][m.key] || 0) - (clients[a][m.key] || 0); });
+    return { clients: clients, order: order };
+  }
 
-    renderRanking(order, clients, fpsScenes.length * hws.filter(function (hw) { return all.some(function (r) { return r.hardware === hw; }); }).length, m);
-    renderMatrix(order, clients, bests, m, hws);
-    renderDetail(all.filter(function (r) { return r.scene === scene; }));
+  function renderMachines() {
+    var root = document.getElementById("machines");
+    if (!root) return;
+    var list = machinesWithData().slice().sort(function (a, b) { return (vanillaFps(b.id) || -1) - (vanillaFps(a.id) || -1); });
+    if (!list.length) { root.innerHTML = '<div class="empty">No machines yet.</div>'; return; }
+    var shown = hardwareList();
+    var html = "<table><thead><tr><th>Machine</th><th>Vanilla FPS</th><th>Clients tested</th><th>Top client</th><th>Submissions</th></tr></thead><tbody>";
+    list.forEach(function (h) {
+      var rows = D.results.filter(function (r) { return r.hardware === h.id && (showOverrides.checked || !r.overrides); });
+      var agg = aggregate(rows), top = null;
+      agg.order.forEach(function (k) {
+        var c = agg.clients[k];
+        if (!c.info.baseline && c.score != null && (!top || c.score > top.score)) top = c;
+      });
+      var lv = levelOf(h.id), v = vanillaFps(h.id);
+      html += '<tr class="pick' + (shown.length === 1 && shown[0] === h.id ? " on" : "") + '" data-hw="' + esc(h.id) + '"><td>' + esc(h.cpu || hwName(h)) +
+        '<span class="sub">' + esc(h.gpu || "") + (h.ram ? " | " + esc(h.ram) + " RAM" : "") + "</span></td>" +
+        '<td class="num">' + (v == null ? "-" : fmt(v)) + '<span class="sub">' + (lv < 0 ? "no vanilla run yet" : esc(LEVELS[lv].name.replace("Vanilla ", ""))) + "</span></td>" +
+        '<td class="num">' + agg.order.filter(function (k) { return !agg.clients[k].info.baseline; }).length + "</td>" +
+        "<td>" + (top ? esc(top.info.client) + '<span class="sub">score ' + fmt(100 * top.score, 0) + "</span>" : "-") + "</td>" +
+        '<td class="num">' + fmt(h.submissions || 1, 0) + "</td></tr>";
+    });
+    root.innerHTML = html + "</tbody></table>";
+    root.querySelectorAll("tr[data-hw]").forEach(function (tr) {
+      tr.addEventListener("click", function () {
+        hwSel.value = tr.getAttribute("data-hw"); render();
+        document.getElementById("leaderboard").scrollIntoView({ behavior: "smooth" });
+      });
+    });
   }
 
   function renderRanking(order, clients, nScenes, m) {
@@ -112,16 +184,16 @@
       root.innerHTML = '<div class="empty">No vanilla baseline on this hardware yet, so there is no score. The scene results below still apply.</div>'; return;
     }
     var top = Math.max.apply(null, order.map(function (k) { return clients[k][m.key] || 0; }));
-    var html = '<table><thead><tr><th>#</th><th>Client</th><th>Score</th><th>Speed</th><th>1% lows</th><th>Smoothness</th><th>Scenes won</th><th>Scenes tested</th></tr></thead><tbody>';
-    order.forEach(function (k, i) {
+    var html = '<table><thead><tr><th>#</th><th>Client</th><th>Score</th><th>Speed</th><th>1% lows</th><th>Smoothness</th><th>Scenes won</th></tr></thead><tbody>';
+    var rank = 0;
+    order.forEach(function (k) {
       var c = clients[k], s = c.score == null ? null : 100 * c.score, v = c[m.key];
-      html += '<tr' + (c.info.baseline ? ' class="aside"' : "") + '><td class="rank">' + (c.score == null ? "-" : i + 1) + "</td><td>" + clientCell(c.info) + "</td>" +
+      html += '<tr' + (c.info.baseline ? ' class="aside"' : "") + '><td class="rank">' + (c.score == null || c.info.baseline ? "-" : ++rank) + '</td><td class="who">' + clientCell(c.info) + "</td>" +
         '<td class="num">' + fmt(s, 0) + '<span class="bar"><i style="width:' + (v ? Math.round(100 * v / top) : 0) + '%"></i></span></td>' +
         '<td class="num">' + vsBase(c.speed) + "</td>" +
         '<td class="num">' + vsBase(c.lows) + "</td>" +
         '<td class="num">' + vsBase(c.smooth) + "</td>" +
-        '<td class="num">' + c.wins + "</td>" +
-        '<td class="num">' + c.p.score.length + " of " + nScenes + "</td></tr>";
+        '<td class="num">' + c.wins + '<span class="sub">of ' + c.p.score.length + (c.p.score.length < nScenes ? " tested, " + nScenes + " total" : "") + "</span></td></tr>";
     });
     root.innerHTML = html + "</tbody></table>";
   }
@@ -144,7 +216,7 @@
         if (!have) return;
         var b = bests[hw + "|" + s.id];
         html += '<tr' + (s.unit ? ' class="aside"' : "") + '><td><a href="#results" data-scene="' + s.id + '">' + esc(s.name) + "</a>" +
-          '<span class="sub">' + (multi ? esc(find(D.hardware, hw).name) + " | " : "") + (s.unit ? esc(s.unit) + ", not in score" : (b && b.tied ? "tie" : "")) + "</span></td>";
+          '<span class="sub">' + (multi ? esc(hwName(find(D.hardware, hw))) + " | " : "") + (s.unit ? esc(s.unit) + ", not in score" : (b && b.tied ? "tie" : "")) + "</span></td>";
         order.forEach(function (k) {
           var r = clients[k].scenes[hw + "|" + s.id];
           if (!r) { html += '<td class="num">-</td>'; return; }
@@ -174,6 +246,7 @@
       if (typeof x === "string") return sortDir * String(x).localeCompare(String(y));
       return sortDir * ((x == null ? -Infinity : x) - (y == null ? -Infinity : y));
     });
+    var multi = hardwareList().length > 1;
     var shown = sc.unit ? cols.filter(function (c) { return ["client", "avgFps", "runs", "raw"].indexOf(c.key) >= 0; }) : cols;
     var html = "<table><thead><tr>" + shown.map(function (c) {
       var s = c.key === sortKey ? ' aria-sort="' + (sortDir < 0 ? "descending" : "ascending") + '"' : "";
@@ -182,7 +255,7 @@
     rows.forEach(function (r) {
       var ci = r.avgFpsCI ? '<span class="sub">' + fmt(r.avgFpsCI[0]) + "-" + fmt(r.avgFpsCI[1]) + "</span>" : "";
       var cells = {
-        client: "<td>" + clientCell(r) + "</td>",
+        client: "<td>" + clientCell(r) + (multi ? '<span class="sub">' + esc(hwName(find(D.hardware, r.hardware))) + "</span>" : "") + "</td>",
         avgFps: '<td class="num">' + fmt(r.avgFps) + ci + "</td>",
         low1P99: '<td class="num">' + fmt(r.low1P99) + (r.low1Avg != null ? '<span class="sub">avg ' + fmt(r.low1Avg) + "</span>" : "") + "</td>",
         low01: '<td class="num">' + fmt(r.low01) + "</td>",
@@ -205,13 +278,16 @@
   }
 
   metrics.forEach(function (m) { metricSel.add(new Option(m.label, m.key)); });
-  var withData = D.hardware.filter(function (h) { return D.results.some(function (r) { return r.hardware === h.id; }); });
-  if (withData.length > 1) hwSel.add(new Option("All hardware (combined)", "all"));
-  D.hardware.forEach(function (h) {
-    var n = D.results.filter(function (r) { return r.hardware === h.id; }).length;
-    var o = new Option(h.name + (h.kind === "estimate" ? " (estimate)" : "") + (n ? "" : " - no results yet"), h.id);
-    o.disabled = !n;
-    hwSel.add(o);
+  var withData = machinesWithData();
+  if (withData.length > 1) hwSel.add(new Option("All machines (combined)", "all"));
+  LEVELS.map(function (l, i) { return i; }).reverse().concat([-1]).forEach(function (i) {
+    var inLevel = withData.filter(function (h) { return levelOf(h.id) === i; });
+    if (!inLevel.length) return;
+    var g = document.createElement("optgroup");
+    g.label = i < 0 ? "No vanilla run yet" : LEVELS[i].name + " in " + find(D.scenes, LEVEL_SCENE).name;
+    if (i >= 0 && inLevel.length > 1) g.appendChild(new Option("All " + inLevel.length + " machines at this level", "level:" + i));
+    inLevel.forEach(function (h) { g.appendChild(new Option(hwName(h) + (h.kind === "estimate" ? " (estimate)" : ""), h.id)); });
+    hwSel.appendChild(g);
   });
   if (withData.length) hwSel.value = withData.length > 1 ? "all" : withData[0].id;
   D.scenes.forEach(function (s) {

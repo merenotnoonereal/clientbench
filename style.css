@@ -80,7 +80,7 @@ th[aria-sort="descending"]::after { content: " ↓"; }
 th[aria-sort="ascending"]::after { content: " ↑"; }
 td.num { font-family: var(--mono); font-size: 14px; font-variant-numeric: tabular-nums; }
 td .sub { display: block; color: var(--muted); font-size: 12px; font-family: var(--serif); }
-td:first-child .sub { white-space: normal; min-width: 200px; }
+td:first-child .sub, td.who .sub { white-space: normal; min-width: 200px; }
 .tag { font-size: 13px; color: var(--muted); margin-left: 6px; }
 .tag::before { content: "("; } .tag::after { content: ")"; }
 .tag.self { color: var(--ink); }
@@ -137,3 +137,18 @@ td.rank { font-family: var(--mono); width: 2.5em; }
 }
 .tabs button[aria-selected="true"] { border-color: var(--strong); background: var(--ink); color: var(--paper); }
 #ranking th:nth-child(2), #ranking td:nth-child(2) { text-align: left; }
+select { max-width: 100%; }
+.controls label { max-width: 100%; }
+#machines tr.pick { cursor: pointer; }
+#machines tr.pick:hover td { background: var(--rule); }
+#machines tr.on td:first-child { font-weight: 700; }
+@media (max-width: 720px) {
+  .wrap { padding: 0 16px; }
+  .controls { gap: 12px; }
+  .controls label:not(.check) { width: 100%; }
+  select { min-width: 0; width: 100%; }
+  table { font-size: 14px; }
+  th, td { padding: 8px 6px; }
+  td.num { font-size: 13px; }
+  td:first-child .sub, td.who .sub { min-width: 130px; }
+}
