@@ -5,7 +5,7 @@ H = Path(__file__).parent; OUT = H / "runs"; SITE = OUT / "site"; SITE.mkdir(exi
 CB = Path("F:/patchworkclient/java speedup/bench/cb"); APP = Path(os.environ["APPDATA"])
 SCENES = ["crowd", "npc", "particles", "entity-stress", "sky", "standing-still", "terrain-walk", "terrain-flight", "world-generation"]
 OC = APP / "Polyfrost/OneClient/.minecraft"; KEEP = OUT / "oneclient-options.backup"
-GAMES = {"patchwork": APP / "mcl/instances/Hub test", "oneclient": OC, "optimized": APP / "mcl/instances/Hub test"}
+GAMES = {"patchwork": APP / "mcl/instances/Hub test", "oneclient": OC, "optimized": APP / "mcl/instances/Hub test", "vanilla": APP / "mcl/instances/Vanilla bench"}
 SAME = {"renderDistance": "32", "simulationDistance": "32", "gamma": "0.5", "pauseOnLostFocus": "false", "enableVsync": "false", "maxFps": "260"}
 NOWIN = 0x08000000
 args = [a for a in sys.argv[1:] if not a.startswith("--")]

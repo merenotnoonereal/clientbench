@@ -19,7 +19,7 @@
 
 <main><div class="wrap">
   <h1>Method</h1>
-  <p class="lede">How every number on this site is produced. Version 0.1 (draft). Every result links back to the method version it was measured with.</p>
+  <p class="lede">How every number on this site is produced. Version 0.2 (draft). Every result links back to the method version it was measured with.</p>
 
   <h2>1. No client is modified</h2>
   <p>We never inject code into, patch or mod any client we test. Many clients forbid tampering, and a modified client isn't what players actually run. Everything below works the same with any unmodified client.</p>
@@ -63,7 +63,7 @@
   <p>There is also a <a href="https://github.com/merenotnoonereal/clientbench/tree/main/harness/replay">Hub replay</a>: a recorded session from a busy server, played back on your own PC with the same players and camera path for every client. Other players' names, account IDs, skins and chat have been removed.</p>
   <p>For now these worlds move the camera by teleporting the player each tick. They'll move to the server-driven camera in section 2 when it's finished, and the method version will change. How frame times are captured and checked is written up in the <a href="https://github.com/merenotnoonereal/clientbench/blob/main/harness/CAPTURE.md">capture harness spec</a>.</p>
 
-  <p><b>How the first results were measured:</b> the client opens the test world in single-player. After 25 seconds, <a href="https://github.com/merenotnoonereal/clientbench/blob/main/harness/measure.ps1">measure.ps1</a> records 60 seconds of frame times with PresentMon. The game restarts for every run, so these are cold tests, and clients take turns. Render distance and simulation distance are 32, brightness is 50%, VSync is off and there is no frame limit. Each client keeps its default mods and look. The visual check in section 8 hasn't been done yet, so these results show "pending".</p>
+  <p><b>How the first results were measured:</b> the client opens the test world in single-player. After 25 seconds, <a href="https://github.com/merenotnoonereal/clientbench/blob/main/harness/measure.ps1">measure.ps1</a> records 60 seconds of frame times with PresentMon. The game restarts for every run, so these are cold tests, and clients take turns. Render distance and simulation distance are 32, brightness is 50%, VSync is off and there is no frame limit. Each client keeps its default mods and look. The visual check in section 9 hasn't been done yet, so these results show "pending".</p>
 
   <h2>6. Run procedure</h2>
   <ol>
@@ -80,22 +80,40 @@
     <dt>1% low (P99)</dt><dd>The 99th-percentile frame time, converted to FPS.</dd>
     <dt>1% low (avg)</dt><dd>The average FPS of the slowest 1% of frames. Lower than P99 by definition. We show both because different sites use different ones.</dd>
     <dt>0.1% low</dt><dd>The 99.9th-percentile frame time, converted to FPS.</dd>
-    <dt>Stutters/min</dt><dd>Frames that take more than twice the run's median frame time, per minute.</dd>
+    <dt>Visible stutter</dt><dd>A frame that takes at least twice as long as the frames around it (the median of the 61 frames centred on it) and at least 4 ms longer than them, about one refresh of a 240 Hz screen. The 4 ms rule leaves out spikes nobody can see: at 1,700 FPS, a 1.2 ms frame among 0.6 ms frames is twice as long but invisible. Comparing with the frames around it, instead of the whole run, means a scene that gets heavier halfway through isn't counted as one long stutter.</dd>
+    <dt>Stutters/min</dt><dd>Visible stutters per minute.</dd>
+    <dt>Stutter time</dt><dd>For every visible stutter, how much longer it took than the frames around it, added up and given per minute. Ten 40 ms hitches count for more than ten 6 ms ones, which matches how they feel.</dd>
     <dt>Across runs</dt><dd>We report the median of all measured runs, with a 95% confidence interval for average FPS.</dd>
-    <dt>Tie</dt><dd>When two results' confidence intervals overlap, we call it a tie, not a win.</dd>
+    <dt>Tie</dt><dd>For speed, when two results' confidence intervals overlap we call it a tie, not a win. For the score, 1% lows and smoothness, results within 3% of each other are a tie.</dd>
   </dl>
 
-  <h2>8. Visual-parity check</h2>
+  <h2 id="score">8. The ClientBench score</h2>
+  <p>The score answers one question: how much better is this client than vanilla Minecraft on the same computer? Every client is compared with an unmodified vanilla run on the same machine, in the same scene, with the same settings. Vanilla is started the way the official launcher starts it, with its default Java settings.</p>
+  <p>That's what makes the score independent of hardware. A fast PC gives every client more FPS, vanilla included, so the ratios stay about the same. A score of 150 on a laptop and 150 on a gaming PC both mean "half as good again as vanilla on that machine", which is why scores from different machines can be combined.</p>
+  <p>In each FPS scene, three things are compared with vanilla:</p>
+  <ul>
+    <li><b>Speed</b>: average FPS, divided by vanilla's. Weight 40%.</li>
+    <li><b>1% lows</b>: the 1% low (P99), divided by vanilla's. Weight 40%. This is how bad the slow moments get.</li>
+    <li><b>Smoothness</b>: (vanilla's stutter time + 100) divided by (the client's stutter time + 100), in milliseconds per minute. Weight 20%. The 100 ms keeps tiny differences from counting: going from 2 to 1 ms of stutter a minute isn't twice as smooth.</li>
+  </ul>
+  <p>The scene score is speed<sup>0.4</sup> &times; 1% lows<sup>0.4</sup> &times; smoothness<sup>0.2</sup> &times; 100. Each ratio is capped between a quarter and four times vanilla, so one broken scene can't decide everything. The client's score is the geometric mean of its scene scores, so doubling FPS in one scene counts as much as doubling it in any other. Vanilla scores exactly 100.</p>
+  <p>Scenes without a vanilla run on that machine get no score. World generation isn't an FPS test and isn't part of the score. Every number in the formula comes from the published raw data, so anyone can recompute it.</p>
+
+  <h2>9. Visual-parity check</h2>
   <p>The camera stops at fixed checkpoints, where screenshots are taken with the HUD hidden. Each one is compared to vanilla using an image-similarity score (SSIM). Results below the threshold are marked <span class="fail">fail</span>, and the image pairs are published, so a speedup that comes from lowering visual quality is visible to everyone.</p>
 
-  <h2>9. Hardware profiles</h2>
+  <h2>10. Hardware profiles</h2>
   <p>Results on <b>real hardware</b> are measured on that machine. <b>Estimates</b> come from constrained profiles: a powerful machine limited in cores, clock speed, power and (where the CPU supports it) cache and memory bandwidth. Each profile is calibrated against real runs on the hardware it imitates, and its remaining error is published for each metric. Estimates are always labeled as estimates.</p>
 
-  <h2>10. Combined results</h2>
+  <h2>11. Combined results</h2>
   <p>Results for a client used together with recommended mods are always listed separately from the client on its own, so no client gets credit for another mod's improvements. Runs with forced settings or other non-standard setups are labeled and hidden by default.</p>
 
-  <h2>11. Changes to this method</h2>
+  <h2>12. Changes to this method</h2>
   <p>The method is versioned, and every change is listed in the public repository with the reason for it. Results from different method versions are never mixed in one table.</p>
+  <ul>
+    <li><b>0.2</b>: The score is now measured against vanilla on the same machine instead of against the fastest client tested, so it no longer depends on the hardware or on which other clients happen to be listed. 1% lows and stutters are part of every score. Stutters only count when they can be seen (section 7). Vanilla and a mods-only setup (Sodium, Lithium, FerriteCore without a client) were added as reference rows. All earlier results were recalculated from their raw frame times.</li>
+    <li><b>0.1</b>: First version.</li>
+  </ul>
 </div></main>
 
 <footer class="site"><div class="wrap">

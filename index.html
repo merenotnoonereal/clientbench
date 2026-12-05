@@ -22,14 +22,10 @@
   <h1>Which Minecraft client is actually fastest?</h1>
   <p class="lede">Open, repeatable benchmarks for Java Edition clients. Every client runs the same world and the same camera path, and frame times are captured outside the game. Every result comes with its raw data.</p>
 
-  <div class="notice">
-    <strong>Disclosure</strong>
-    This site is run by the developer of Patchwork, one of the clients tested here. That's why everything is public: the method, the test worlds, the scripts and the raw data. If you can't reproduce a result, <a href="about.html#corrections">report it</a> and we'll correct it publicly.
-  </div>
 
   <div class="grid3">
     <div class="card"><h3>Same test for every client</h3><p>The server moves the camera, so every client follows an identical path with nothing modified or injected.</p></div>
-    <div class="card"><h3>Frame times, not just FPS</h3><p>1% lows, 0.1% lows and stutter counts, with both common 1% low definitions shown side by side.</p></div>
+    <div class="card"><h3>Smoothness counts</h3><p>Every score includes the 1% lows and the time lost to visible stutters, not just average FPS.</p></div>
     <div class="card"><h3>Same picture</h3><p>Screenshots will be compared against vanilla to flag gains from lowering visual quality. Until that's done, results show "pending".</p></div>
   </div>
 
@@ -42,15 +38,17 @@
   <p class="muted small" id="hw-note"></p>
   <div class="tablebox" id="ranking"></div>
   <p class="legend">
-    <b>Score</b> is each client's result as a percentage of the best result in each FPS scene, averaged across scenes (geometric mean). 100 means fastest in every scene.
-    World generation isn't an FPS test, so it isn't part of the score.
+    <b>Score</b> compares each client with vanilla Minecraft on the same computer, so it doesn't depend on your hardware: 100 is vanilla, 200 is twice as good.
+    In every FPS scene it combines average FPS (40%), the 1% low (40%) and the time lost to visible stutters (20%), each relative to vanilla, and the scenes are averaged (geometric mean).
+    <b>Speed</b>, <b>1% lows</b> and <b>Smoothness</b> show each part on its own, as the difference from vanilla.
+    World generation isn't an FPS test, so it isn't part of the score. <a href="method.html#score">How the score works</a>.
   </p>
 
   <h3 class="sub-h" id="by-scene">By scene</h3>
   <div class="tablebox" id="matrix"></div>
   <p class="legend">
-    Best result in each scene in bold. The percentage is the gap to the best.
-    <b>Tie</b> means the 95% confidence intervals for average FPS overlap, so the difference isn't meaningful.
+    Best result in each scene in bold. Under each number is the difference from vanilla on the same machine.
+    <b>Tie</b> means the top two are too close to call: for speed, their 95% confidence intervals overlap; for everything else, they are within 3%.
     Click a scene for its full results.
   </p>
 
@@ -60,6 +58,8 @@
   <div class="tablebox" id="detail"></div>
   <p class="legend">
     Median of all measured runs, warm-up excluded. Average FPS shows its 95% confidence interval.
+    The 1% low is the P99 frame time, with the average of the slowest 1% of frames under it.
+    Stutter time is how long visible stutters held the picture up, per minute, with the number of stutters per minute under it.
     Click a column to sort. All definitions are on the <a href="method.html#stats">Method page</a>.
     Method version <span id="method-version"></span> | Last updated <span id="updated"></span>.
   </p>

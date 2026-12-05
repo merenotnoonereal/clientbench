@@ -50,8 +50,12 @@ Per measured pass, from that pass's frame times after trimming:
 | `low1P99` | 1000 / 99th-percentile frame time (ms) |
 | `low1Avg` | 1000 / mean of the slowest 1% of frame times |
 | `low01` | 1000 / 99.9th-percentile frame time |
-| `stuttersPerMin` | frames over 2x that pass's median frame time, per minute |
+| `stuttersPerMin` | visible stutters per minute: frames at least 2x the median of the 61 frames centred on them and at least 4 ms longer than it |
+| `stutterMsPerMin` | for each visible stutter, how much longer it took than that local median, summed, per minute |
+| `worstFrameMs` | the longest frame in the pass |
 | `freezes` | frames over 100 ms (kept from `hitches.py`, shown in raw data) |
+
+`reference/frametimes.py` computes all of these from a PresentMon CSV, and `scene_score` turns them into the scene score described on the Method page.
 
 Across passes: report the **median** of each field. For `avgFps` also report a 95% confidence interval from the 5 pass values: mean +/- t(0.975, n-1) x sd / sqrt(n), with t = 2.776 for n = 5. Use the same percentile method everywhere (nearest-rank, as `analyse.py` does) and write it on the Method page.
 
