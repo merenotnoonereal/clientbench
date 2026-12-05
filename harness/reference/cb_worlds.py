@@ -11,7 +11,7 @@ NL = chr(10)
 VOID = {"crowd": "crowd-world", "npc": "npc-world", "particles": "crowd-world", "entity-stress": "entity-world", "sky": "still-world"}
 TERRAIN = {"terrain-flight": "still-world", "terrain-walk": "still-world", "standing-still": "still-world"}
 LAND = SRC / "terrain-land"
-X0, Z0, STEPS = 2800, -8232, 1900
+X0, Z0, STEPS, HOLD = 2800, -8232, 1900, 1800
 RULES = ["advance_time false", "advance_weather false", "spawn_mobs false", "spawn_monsters false", "spawn_patrols false", "spawn_phantoms false",
          "spawn_wandering_traders false", "spawn_wardens false", "random_tick_speed 0", "fire_spread_radius_around_player 0"]
 PARTICLES = ["flame 12 158 0 5 3 5 0.02 300", "large_smoke 14 158 0 5 3 5 0.02 150", "crit 10 158 0 5 3 5 0.3 300", "enchanted_hit 10 158 0 5 3 5 0.3 200",
@@ -85,9 +85,9 @@ def build(scene, source):
         if scene == "particles": extra = [f"particle minecraft:{p} force" for p in PARTICLES]
         if scene not in ("crowd", "npc"): [(F / f"{n}.mcfunction").unlink(missing_ok=True) for n in ("crowd", "count")]
         else: (F / "count.mcfunction").unlink(missing_ok=True)
-        put(F / "start.mcfunction", ["time set 6000", "weather clear", "gamemode spectator @s", "tag @s add route", "scoreboard players set #t bench_t 0", f"scoreboard players set #x bench_t {X0 * (2 if scene == 'terrain-walk' else 1)}"])
+        put(F / "start.mcfunction", ["time set 6000", "weather clear", "gamemode spectator @s", "tag @s add route", "scoreboard players set #t bench_t 0", "scoreboard players set #h bench_t 0", f"scoreboard players set #x bench_t {X0 * (2 if scene == 'terrain-walk' else 1)}"])
         put(F / "reset.mcfunction", ["scoreboard players reset @s bench_left", "tag @s remove route", "kill @e[type=!minecraft:player]"])
-        put(F / "tick.mcfunction", [rejoin, "execute as @a[tag=!route] run function bench:start", *([f"execute if score #t bench_t matches ..{STEPS - 1} run scoreboard players add #x bench_t 1", f"execute if score #t bench_t matches ..{STEPS - 1} run scoreboard players add #t bench_t 1"] if scene.startswith("terrain") else ["scoreboard players add #t bench_t 1"]), *camera, *extra])
+        put(F / "tick.mcfunction", [rejoin, "execute as @a[tag=!route] run function bench:start", *([f"execute if score #h bench_t matches ..{HOLD - 1} run scoreboard players add #h bench_t 1", f"execute if score #h bench_t matches {HOLD}.. if score #t bench_t matches ..{STEPS - 1} run scoreboard players add #x bench_t 1", f"execute if score #h bench_t matches {HOLD}.. if score #t bench_t matches ..{STEPS - 1} run scoreboard players add #t bench_t 1"] if scene.startswith("terrain") else ["scoreboard players add #t bench_t 1"]), *camera, *extra])
     if scene in VOID: empty_overworld(w)
     else:
         (w / "dimensions/minecraft/overworld/region").mkdir(parents=True)

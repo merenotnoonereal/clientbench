@@ -4,6 +4,10 @@ param(
     [switch]$Now,
     [int]$Wait = 25,
     [int]$Seconds = 60,
+    [switch]$Settle,
+    [int]$Hold = 0,
+    [double]$JoinedAt = 0,
+    [int]$MaxSettle = 150,
     [string]$Out = (Join-Path $PSScriptRoot 'results'),
     [string]$Recalculate
 )
@@ -78,7 +82,41 @@ if (-not $Id) {
     if ($games.Count -ne 1) { Stop-Run "Found $($games.Count) Java windows, expected 1. Close the others, or choose one with -Id." }
     $Id = $games[0].Id
 }
-Start-Sleep -Seconds $Wait
+function Test-Settled([double[]]$f) {
+    $n = $f.Count
+    if ($n -lt 6) { return $false }
+    $a = ($f[($n - 6)..($n - 4)] | Measure-Object -Average).Average
+    $b = ($f[($n - 3)..($n - 1)] | Measure-Object -Average).Average
+    $m = ($a + $b) / 2
+    if ([Math]::Abs($b - $a) -gt 0.03 * $m) { return $false }
+    foreach ($x in $f[($n - 6)..($n - 1)]) { if ([Math]::Abs($x - $m) -gt 0.07 * $m) { return $false } }
+    $true
+}
+$warmup = $null; $settled = $false; $cap = $null
+if ($Settle) {
+    $clock = [Diagnostics.Stopwatch]::StartNew()
+    $Since = if ($JoinedAt) { ([DateTimeOffset]::UtcNow.ToUnixTimeMilliseconds() - $JoinedAt) / 1000 } else { 0 }
+    $cap = if ($Hold) { $Hold } else { $MaxSettle }
+    $limit = $cap - $Since
+    $fps = New-Object System.Collections.Generic.List[double]; $starts = New-Object System.Collections.Generic.List[double]
+    $slice = Join-Path ([IO.Path]::GetTempPath()) "clientbench-slice-$PID.csv"
+    while ($clock.Elapsed.TotalSeconds -lt $limit) {
+        if ($settled) { Start-Sleep -Milliseconds 200; continue }
+        $starts.Add($Since + $clock.Elapsed.TotalSeconds)
+        Remove-Item -LiteralPath $slice -ErrorAction SilentlyContinue
+        $q = Start-Process -FilePath $pm -ArgumentList "--process_id $Id --output_file `"$slice`" --timed 5 --terminate_after_timed --v1_metrics --no_console_stats --session_name clientbench --stop_existing_session" -WindowStyle Hidden -PassThru
+        $null = $q.Handle; $q.WaitForExit()
+        $ms = if (Test-Path -LiteralPath $slice) { [double[]](Get-Ms (Read-Frames $slice)) } else { @() }
+        if ($ms.Count -lt 5) { $starts.RemoveAt($starts.Count - 1); continue }
+        $sorted = [double[]]$ms.Clone(); [Array]::Sort($sorted)
+        $fps.Add(1000 / $sorted[[Math]::Floor($sorted.Count / 2)])
+        if (Test-Settled $fps.ToArray()) { $settled = $true; $warmup = [Math]::Round($starts[$starts.Count - 6], 1); if (-not $Hold) { break } }
+    }
+    Remove-Item -LiteralPath $slice -ErrorAction SilentlyContinue
+    if ($settled) { Write-Host "FPS levelled out $warmup s after joining" } else { Write-Host "FPS had not levelled out after $cap s" }
+} else {
+    Start-Sleep -Seconds $Wait
+}
 
 $dir = Join-Path $Out $Label
 [void](New-Item -ItemType Directory -Force $dir)
@@ -106,6 +144,11 @@ $numbers | Add-Member valid (-not $problems.Count)
 $numbers | Add-Member problems ($problems -join '; ')
 $numbers | Add-Member presentMode (($rows | Group-Object PresentMode | Sort-Object Count -Descending)[0].Name)
 $numbers | Add-Member presentMon $pmVersion
+if ($Settle) {
+    $numbers | Add-Member settled $settled
+    $numbers | Add-Member warmupSeconds $warmup
+    $numbers | Add-Member warmupCap $cap
+}
 
 $keep = @('MsBetweenPresents', 'SyncInterval', 'PresentMode', 'AllowsTearing', 'Dropped') | Where-Object { $rows[0].PSObject.Properties.Name -contains $_ }
 $rows | Select-Object $keep | Export-Csv -NoTypeInformation -Encoding ASCII -LiteralPath (Join-Path $dir "run$run.csv")

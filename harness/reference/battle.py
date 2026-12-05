@@ -9,7 +9,7 @@ GAMES = {"patchwork": APP / "mcl/instances/Hub test", "oneclient": OC, "optimize
 SAME = {"renderDistance": "32", "simulationDistance": "32", "gamma": "0.5", "pauseOnLostFocus": "false", "enableVsync": "false", "maxFps": "260"}
 NOWIN = 0x08000000
 args = [a for a in sys.argv[1:] if not a.startswith("--")]
-opt = dict(a[2:].split("=", 1) for a in sys.argv[1:] if a.startswith("--"))
+opt = dict(a[2:].split("=", 1) for a in sys.argv[1:] if a.startswith("--") and "=" in a)
 scenes, RUNS = opt["scenes"].split(",") if "scenes" in opt else SCENES, int(opt.get("runs", 5))
 assert args and all(c in GAMES for c in args) and all(s in SCENES for s in scenes)
 
@@ -42,9 +42,9 @@ def once(client, scene):
         m = re.search(r"pid (\d+)", r.stdout)
         if not m: return "did not start: " + (r.stdout + r.stderr)[-200:]
         pid = m[1]
-        for _ in range(240):
-            time.sleep(1)
-            if "joined the game" in log.read_text(encoding="utf8", errors="replace"): break
+        for _ in range(960):
+            time.sleep(0.25)
+            if "joined the game" in log.read_text(encoding="utf8", errors="replace"): joined = time.time(); break
         else: return "never joined the world"
         if client == "optimized" and "Patchwork speedups" in log.read_text(encoding="utf8", errors="replace"): return "Patchwork is still loaded, not measured"
         front = ps("-File", H / "focus.ps1", "-id", pid)[1]
@@ -55,11 +55,14 @@ def once(client, scene):
             res = list(dict.fromkeys(re.findall("World generation (?:warm-up|run)[^<]*? ms[)]", x)))
             if len(res) != 6: return f"only {len(res)} world generation results"
             (SITE / label).mkdir(exist_ok=True); (SITE / label / "worldgen.txt").write_text(chr(10).join(res)); return res[-1]
-        code, out = ps("-File", H / "measure.ps1", "-Label", label, "-Id", pid, "-Now", "-Out", SITE)
+        hold = ["-Hold", "90"] if scene.startswith("terrain") else []
+        code, out = ps("-File", H / "measure.ps1", "-Label", label, "-Id", pid, "-Now", "-Out", SITE, "-Settle", "-JoinedAt", str(int(joined * 1000)), *hold)
         shots = SITE / label; shots.mkdir(exist_ok=True)
         ps("-File", H / "shot.ps1", "-id", pid, "-out", shots / f"shot{len(list(shots.glob('run*.json')))}.png")
         fps = re.search(r"avgFps\s*:\s*([\d.]+)", out); bad = re.search(r"problems\s*:[ ]*(\S.*)", out)
-        return f"{fps[1] if fps else out[-200:]} FPS{' INVALID: ' + bad[1] if bad else ''} ({front})"
+        warm = re.search(r"levelled out ([\d.]+) s|not levelled out after (\d+) s", out)
+        warm = f", warm-up {warm[1]} s" if warm and warm[1] else (f", not level after {warm[2]} s" if warm else "")
+        return f"{fps[1] if fps else out[-200:]} FPS{warm}{' INVALID: ' + bad[1] if bad else ''} ({front})"
     finally:
         if pid: ps("-c", f"$p=Get-Process -Id {pid} -EA SilentlyContinue; if($p){{[void]$p.CloseMainWindow(); if(-not $p.WaitForExit(90000)){{$p.Kill()}}}}")
         time.sleep(5)

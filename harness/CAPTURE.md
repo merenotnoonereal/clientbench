@@ -53,6 +53,7 @@ Per measured pass, from that pass's frame times after trimming:
 | `stuttersPerMin` | visible stutters per minute: frames at least 2x the median of the 61 frames centred on them and at least 4 ms longer than it |
 | `stutterMsPerMin` | for each visible stutter, how much longer it took than that local median, summed, per minute |
 | `worstFrameMs` | the longest frame in the pass |
+| `warmupSeconds` | seconds from joining until the frame rate levels out (measure.ps1 `-Settle`): two 15 s stretches of 5 s slices within 3% of each other, no slice more than 7% from their mean; null if it never levels out before the cap |
 | `freezes` | frames over 100 ms (kept from `hitches.py`, shown in raw data) |
 
 `reference/frametimes.py` computes all of these from a PresentMon CSV, and `scene_score` turns them into the scene score described on the Method page.

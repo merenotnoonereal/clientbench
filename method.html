@@ -19,7 +19,7 @@
 
 <main><div class="wrap">
   <h1>Method</h1>
-  <p class="lede">How every number on this site is produced. Version 0.2 (draft). Every result links back to the method version it was measured with.</p>
+  <p class="lede">How every number on this site is produced. Version 0.3 (draft). Every result links back to the method version it was measured with.</p>
 
   <h2>1. No client is modified</h2>
   <p>We never inject code into, patch or mod any client we test. Many clients forbid tampering, and a modified client isn't what players actually run. Everything below works the same with any unmodified client.</p>
@@ -63,14 +63,14 @@
   <p>There is also a <a href="https://github.com/merenotnoonereal/clientbench/tree/main/harness/replay">Hub replay</a>: a recorded session from a busy server, played back on your own PC with the same players and camera path for every client. Other players' names, account IDs, skins and chat have been removed.</p>
   <p>For now these worlds move the camera by teleporting the player each tick. They'll move to the server-driven camera in section 2 when it's finished, and the method version will change. How frame times are captured and checked is written up in the <a href="https://github.com/merenotnoonereal/clientbench/blob/main/harness/CAPTURE.md">capture harness spec</a>.</p>
 
-  <p><b>How the first results were measured:</b> the client opens the test world in single-player. After 25 seconds, <a href="https://github.com/merenotnoonereal/clientbench/blob/main/harness/measure.ps1">measure.ps1</a> records 60 seconds of frame times with PresentMon. The game restarts for every run, so these are cold tests, and clients take turns. Render distance and simulation distance are 32, brightness is 50%, VSync is off and there is no frame limit. Each client keeps its default mods and look. The visual check in section 9 hasn't been done yet, so these results show "pending".</p>
+  <p><b>How the current results were measured:</b> the client opens the test world in single-player. <a href="https://github.com/merenotnoonereal/clientbench/blob/main/harness/measure.ps1">measure.ps1</a> then waits until the frame rate has levelled out (section 6), and records 60 seconds of frame times with PresentMon. In the two terrain worlds the camera waits at the start of its route for 90 seconds, so every client flies the same route after warming up. The game restarts for every run, and clients take turns. Render distance and simulation distance are 32, brightness is 50%, VSync is off and there is no frame limit. Each client keeps its default mods and look. The visual check in section 9 hasn't been done yet, so these results show "pending".</p>
 
   <h2>6. Run procedure</h2>
   <ol>
     <li>Launch, join, and wait for the server's "ready" signal once all chunks around the player have loaded.</li>
-    <li>One warm-up pass, discarded. It absorbs Java JIT compilation and shader/texture uploads.</li>
+    <li><b>Warm-up.</b> The frame rate is measured in 5-second slices from the moment the player joins. It counts as levelled out when two 15-second stretches in a row differ by no more than 3% and no slice is more than 7% from their average. The 60 measured seconds start right after that. The time from joining to the start of the steady stretch is the client's <b>warm-up time</b>. If the frame rate hasn't levelled out after 150 seconds (90 seconds in the terrain worlds, where the route then starts), the run is recorded anyway and the warm-up time is listed as not levelled out.</li>
     <li>At least <b>5 measured passes</b>.</li>
-    <li>"Cold" tests restart the client between runs; "warm" tests don't. They're reported separately.</li>
+    <li>The client restarts for every run, so each run includes a full warm-up.</li>
     <li>An environment log is recorded automatically: CPU, GPU, driver, RAM, Java version and flags, OS build and power plan.</li>
   </ol>
 
@@ -84,6 +84,7 @@
     <dt>Stutters/min</dt><dd>Visible stutters per minute.</dd>
     <dt>Stutter time</dt><dd>For every visible stutter, how much longer it took than the frames around it, added up and given per minute. Ten 40 ms hitches count for more than ten 6 ms ones, which matches how they feel.</dd>
     <dt>Across runs</dt><dd>We report the median of all measured runs, with a 95% confidence interval for average FPS.</dd>
+    <dt>Warm-up time</dt><dd>Seconds from joining the world until the frame rate levels out (section 6). The median of the runs is reported. Shorter is better.</dd>
     <dt>Tie</dt><dd>For speed, when two results' confidence intervals overlap we call it a tie, not a win. For the score, 1% lows and smoothness, results within 3% of each other are a tie.</dd>
   </dl>
 
@@ -97,6 +98,26 @@
     <li><b>Smoothness</b>: (vanilla's stutter time + 100) divided by (the client's stutter time + 100), in milliseconds per minute. Weight 20%. The 100 ms keeps tiny differences from counting: going from 2 to 1 ms of stutter a minute isn't twice as smooth.</li>
   </ul>
   <p>The scene score is speed<sup>0.4</sup> &times; 1% lows<sup>0.4</sup> &times; smoothness<sup>0.2</sup> &times; 100. Each ratio is capped between a quarter and four times vanilla, so one broken scene can't decide everything. The client's score is the geometric mean of its scene scores, so doubling FPS in one scene counts as much as doubling it in any other. Vanilla scores exactly 100.</p>
+  <h3>Grades and GPA</h3>
+  <p>Every metric also gets a letter grade, from how it compares with vanilla on the same machine. Speed and 1% lows use the same ratio as the score. Smoothness uses the stutter-time ratio above. Warm-up uses (vanilla's warm-up + 10) divided by (the client's warm-up + 10), in seconds, so a few seconds either way don't change a grade.</p>
+  <div class="tablebox"><table>
+    <thead><tr><th>Grade</th><th>Compared with vanilla</th><th>Points</th></tr></thead>
+    <tbody>
+      <tr><td>A+</td><td class="num">2.5 times or better</td><td class="num">4.3</td></tr>
+      <tr><td>A</td><td class="num">2 times</td><td class="num">4.0</td></tr>
+      <tr><td>A-</td><td class="num">1.7 times</td><td class="num">3.7</td></tr>
+      <tr><td>B+</td><td class="num">1.45 times</td><td class="num">3.3</td></tr>
+      <tr><td>B</td><td class="num">1.25 times</td><td class="num">3.0</td></tr>
+      <tr><td>B-</td><td class="num">1.1 times</td><td class="num">2.7</td></tr>
+      <tr><td>C+</td><td class="num">1.03 times</td><td class="num">2.3</td></tr>
+      <tr><td>C</td><td class="num">the same as vanilla (0.97 to 1.03 times)</td><td class="num">2.0</td></tr>
+      <tr><td>C-</td><td class="num">0.9 times</td><td class="num">1.7</td></tr>
+      <tr><td>D+</td><td class="num">0.8 times</td><td class="num">1.3</td></tr>
+      <tr><td>D</td><td class="num">0.7 times</td><td class="num">1.0</td></tr>
+      <tr><td>F</td><td class="num">below 0.7 times</td><td class="num">0</td></tr>
+    </tbody>
+  </table></div>
+  <p>The <b>GPA</b> is the average of the four grade points: speed, 1% lows, smoothness and warm-up. Warm-up counts in the GPA but not in the score, because the score describes how the game runs once it's ready, and the GPA describes the whole experience.</p>
   <p>Scenes without a vanilla run on that machine get no score. World generation isn't an FPS test and isn't part of the score. Every number in the formula comes from the published raw data, so anyone can recompute it.</p>
 
   <h2>9. Visual-parity check</h2>
@@ -111,6 +132,7 @@
   <h2>12. Changes to this method</h2>
   <p>The method is versioned, and every change is listed in the public repository with the reason for it. Results from different method versions are never mixed in one table.</p>
   <ul>
+    <li><b>0.3</b>: Every client is measured after its frame rate levels out, instead of 25 seconds after joining. Some clients were still warming up at 25 seconds, which made their results look worse than their real speed. Warm-up time is now its own metric. Letter grades and a GPA were added. The terrain routes wait 90 seconds at their start. Every client was measured again.</li>
     <li><b>0.2</b>: The score is now measured against vanilla on the same machine instead of against the fastest client tested, so it no longer depends on the hardware or on which other clients happen to be listed. 1% lows and stutters are part of every score. Stutters only count when they can be seen (section 7). Vanilla and a mods-only setup (Sodium, Lithium, FerriteCore without a client) were added as reference rows. All earlier results were recalculated from their raw frame times.</li>
     <li><b>0.1</b>: First version.</li>
   </ul>

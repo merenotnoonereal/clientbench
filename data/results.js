@@ -2,6 +2,7 @@ window.CLIENTBENCH = {
   methodVersion: "0.2 (draft)",
   weights: { speed: 0.4, lows: 0.4, smooth: 0.2 },
   stutterFloor: 100,
+  warmupFloor: 10,
   levelScene: "terrain-walk",
   updated: "2026-12-05",
 

@@ -152,3 +152,7 @@ select { max-width: 100%; }
   td.num { font-size: 13px; }
   td:first-child .sub, td.who .sub { min-width: 130px; }
 }
+td.grade-cell .grade { font-family: var(--serif); font-size: 16px; font-weight: 700; }
+.grade.g-A { color: var(--good); }
+.grade.g-D, .grade.g-F { color: var(--bad); }
+td.gpa { font-weight: 700; }
