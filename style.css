@@ -119,3 +119,20 @@ select, input { accent-color: var(--ink); }
   h1, h2, h3, .brand, dl.defs dt, th { color: #f1f3f4; }
   .lede { color: #bdc1c6; }
 }
+.small { font-size: 14px; margin: 0 0 12px; }
+.controls label.check { flex-direction: row; align-items: center; gap: 6px; color: var(--ink); }
+h3.sub-h { font-size: 18px; margin: 32px 0 8px; }
+td.best { font-weight: 700; }
+td.rank { font-family: var(--mono); width: 2.5em; }
+#matrix td:first-child { cursor: pointer; }
+#matrix td:first-child a { color: var(--ink); }
+#matrix tr.aside td { color: var(--muted); }
+.bar { display: block; height: 4px; background: var(--rule); margin-top: 4px; min-width: 80px; }
+.bar i { display: block; height: 100%; background: var(--ink); }
+.tabs { display: flex; flex-wrap: wrap; gap: 6px; margin: 14px 0 10px; }
+.tabs button {
+  font: inherit; font-size: 14px; color: var(--ink); background: var(--field);
+  border: 1px solid var(--rule); padding: 4px 10px; cursor: pointer;
+}
+.tabs button[aria-selected="true"] { border-color: var(--strong); background: var(--ink); color: var(--paper); }
+#ranking th:nth-child(2), #ranking td:nth-child(2) { text-align: left; }

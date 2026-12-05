@@ -33,18 +33,33 @@
     <div class="card"><h3>Same picture</h3><p>Screenshots will be compared against vanilla to flag gains from lowering visual quality. Until that's done, results show "pending".</p></div>
   </div>
 
-  <h2 id="leaderboard">Results</h2>
+  <h2 id="leaderboard">Leaderboard</h2>
   <div class="controls">
-    <label>Scene <select id="scene"></select></label>
     <label>Hardware <select id="hardware"></select></label>
-    <label style="flex-direction:row;align-items:center;gap:6px;color:var(--fg)"><input type="checkbox" id="overrides"> Include non-standard setups</label>
+    <label>Ranked by <select id="metric"></select></label>
+    <label class="check"><input type="checkbox" id="overrides"> Include non-standard setups</label>
   </div>
-  <p class="muted" id="scene-desc" style="margin:0 0 4px;font-size:14px"></p>
-  <p class="muted" id="hw-note" style="margin:0 0 12px;font-size:14px"></p>
-  <div class="tablebox" id="results"></div>
+  <p class="muted small" id="hw-note"></p>
+  <div class="tablebox" id="ranking"></div>
+  <p class="legend">
+    <b>Score</b> is each client's result as a percentage of the best result in each FPS scene, averaged across scenes (geometric mean). 100 means fastest in every scene.
+    World generation isn't an FPS test, so it isn't part of the score.
+  </p>
+
+  <h3 class="sub-h" id="by-scene">By scene</h3>
+  <div class="tablebox" id="matrix"></div>
+  <p class="legend">
+    Best result in each scene in bold. The percentage is the gap to the best.
+    <b>Tie</b> means the 95% confidence intervals for average FPS overlap, so the difference isn't meaningful.
+    Click a scene for its full results.
+  </p>
+
+  <h2 id="results">Full results</h2>
+  <div class="tabs" id="scene-tabs" role="tablist"></div>
+  <p class="muted small" id="scene-desc"></p>
+  <div class="tablebox" id="detail"></div>
   <p class="legend">
     Median of all measured runs, warm-up excluded. Average FPS shows its 95% confidence interval.
-    <b>Tie</b> means the interval overlaps with the top result, so the difference isn't meaningful.
     Click a column to sort. All definitions are on the <a href="method.html#stats">Method page</a>.
     Method version <span id="method-version"></span> | Last updated <span id="updated"></span>.
   </p>
