@@ -18,12 +18,9 @@
     { key: "warm", label: "Warm-up time" }
   ];
   var WARM_FLOOR = D.warmupFloor || 10;
-  var GRADES = D.grades || [
-    { min: 2.5, l: "A+", p: 4.3 }, { min: 2.0, l: "A", p: 4.0 }, { min: 1.7, l: "A-", p: 3.7 },
-    { min: 1.45, l: "B+", p: 3.3 }, { min: 1.25, l: "B", p: 3.0 }, { min: 1.1, l: "B-", p: 2.7 },
-    { min: 1.03, l: "C+", p: 2.3 }, { min: 0.97, l: "C", p: 2.0 }, { min: 0.9, l: "C-", p: 1.7 },
-    { min: 0.8, l: "D+", p: 1.3 }, { min: 0.7, l: "D", p: 1.0 }, { min: 0, l: "F", p: 0 }
-  ];
+  var CURVE = D.curve || { middle: 2.5, perDoubling: 2.5, max: 4.5 };
+  var LETTERS = [[4.15, "A+"], [3.85, "A"], [3.5, "A-"], [3.15, "B+"], [2.85, "B"], [2.5, "B-"],
+    [2.15, "C+"], [1.85, "C"], [1.5, "C-"], [1.15, "D+"], [0.85, "D"], [0.5, "D-"], [-1, "F"]];
   var PARTS = ["speed", "lows", "smooth", "warm"];
   var cols = [
     { key: "client", label: "Client" },
@@ -45,17 +42,27 @@
   function overlaps(a, b) { return a.avgFpsCI && b.avgFpsCI && a.avgFpsCI[0] <= b.avgFpsCI[1] && b.avgFpsCI[0] <= a.avgFpsCI[1]; }
   function clamp(q) { return Math.min(4, Math.max(0.25, q)); }
   function gmean(list) { return list.length ? Math.exp(list.reduce(function (s, q) { return s + Math.log(q); }, 0) / list.length) : null; }
-  function grade(q) {
-    if (q == null) return null;
-    for (var i = 0; i < GRADES.length; i++) if (q >= GRADES[i].min) return GRADES[i];
-    return GRADES[GRADES.length - 1];
+  function points(q, field) {
+    if (q == null || !field) return null;
+    return Math.min(CURVE.max, Math.max(0, CURVE.middle + CURVE.perDoubling * Math.log(q / field) / Math.LN2));
   }
-  function gpaOf(ratios) {
-    var g = ratios.filter(function (q) { return q != null; }).map(function (q) { return grade(q).p; });
+  function letter(pts) {
+    if (pts == null) return null;
+    for (var i = 0; i < LETTERS.length; i++) if (pts >= LETTERS[i][0]) return { l: LETTERS[i][1], p: pts };
+  }
+  function mean(list) {
+    var g = list.filter(function (x) { return x != null; });
     return g.length ? g.reduce(function (a, b) { return a + b; }, 0) / g.length : null;
   }
-  function gradeCell(q, sub) {
-    var g = grade(q);
+  function curve(items, get, set) {
+    PARTS.forEach(function (key) {
+      var field = gmean(items.map(function (x) { return get(x)[key]; }).filter(function (q) { return q != null; }));
+      items.forEach(function (x) { set(x).pts[key] = points(get(x)[key], field); });
+    });
+    items.forEach(function (x) { var t = set(x); t.gpa = mean(PARTS.map(function (key) { return t.pts[key]; })); });
+  }
+  function gradeCell(pts, sub) {
+    var g = letter(pts);
     return '<td class="num grade-cell">' + (g ? '<b class="grade g-' + g.l.charAt(0) + '">' + g.l + "</b>" : "-") + '<span class="sub">' + sub + "</span></td>";
   }
   function vsBase(q) { return q == null ? "-" : (q >= 1 ? "+" : "") + fmt((q - 1) * 100, 0) + "%"; }
@@ -74,7 +81,7 @@
     var smooth = clamp((base.stutterMsPerMin + FLOOR) / (r.stutterMsPerMin + FLOOR));
     var warm = r.warmupSeconds != null && base.warmupSeconds != null ? clamp((base.warmupSeconds + WARM_FLOOR) / (r.warmupSeconds + WARM_FLOOR)) : null;
     return { speed: speed, lows: lows, smooth: smooth, warm: warm, score: Math.pow(speed, W.speed) * Math.pow(lows, W.lows) * Math.pow(smooth, W.smooth),
-      gpa: gpaOf([speed, lows, smooth, warm]) };
+      pts: {}, gpa: null };
   }
 
   var LEVEL_SCENE = D.levelScene || "terrain-walk";
@@ -166,10 +173,19 @@
       if (!p) return;
       ["score", "speed", "lows", "smooth", "warm"].forEach(function (key) { if (p[key] != null) clients[k].p[key].push(p[key]); });
     });
+    var groups = {};
+    all.forEach(function (r) { if (r._p) (groups[r.hardware + "|" + r.scene] = groups[r.hardware + "|" + r.scene] || []).push(r); });
+    Object.keys(groups).forEach(function (g) { curve(groups[g], function (r) { return r._p; }, function (r) { return r._p; }); });
+    var scored = [];
     order.forEach(function (k) {
       var c = clients[k];
       ["score", "speed", "lows", "smooth", "warm"].forEach(function (key) { c[key] = gmean(c.p[key]); });
-      c.gpa = c.score == null ? null : gpaOf(PARTS.map(function (key) { return c[key]; }));
+      c.pts = {}; c.gpa = null;
+      if (c.score != null) scored.push(c);
+    });
+    curve(scored, function (c) { return c; }, function (c) { return c; });
+    order.forEach(function (k) {
+      var c = clients[k];
       var w = c.warmSecs.slice().sort(function (a, b) { return a - b; });
       c.warmTypical = w.length ? w[Math.floor(w.length / 2)] : null;
     });
@@ -221,23 +237,23 @@
       html += '<tr' + (c.info.baseline ? ' class="aside"' : "") + '><td class="rank">' + (c.score == null || c.info.baseline ? "-" : ++rank) + '</td><td class="who">' + clientCell(c.info) + "</td>" +
         '<td class="num">' + fmt(s, 0) + '<span class="bar"><i style="width:' + (v ? Math.round(100 * v / top) : 0) + '%"></i></span></td>' +
         '<td class="num gpa">' + fmt(c.gpa, 1) + "</td>" +
-        gradeCell(c.speed, vsBase(c.speed)) +
-        gradeCell(c.lows, vsBase(c.lows)) +
-        gradeCell(c.smooth, vsBase(c.smooth)) +
-        gradeCell(c.warm, c.warmTypical == null ? "not measured" : fmt(c.warmTypical, 0) + " s") +
+        gradeCell(c.pts.speed, vsBase(c.speed)) +
+        gradeCell(c.pts.lows, vsBase(c.lows)) +
+        gradeCell(c.pts.smooth, vsBase(c.smooth)) +
+        gradeCell(c.pts.warm, c.warmTypical == null ? "not measured" : fmt(c.warmTypical, 0) + " s") +
         '<td class="num">' + c.wins + '<span class="sub">of ' + c.p.score.length + (c.p.score.length < nScenes ? " tested, " + nScenes + " total" : "") + "</span></td></tr>";
     });
     root.innerHTML = html + "</tbody></table>";
   }
 
-  function withGrade(q) { var g = grade(q); return (g ? g.l + " | " : "") + vsBase(q); }
+  function withGrade(r, key) { var g = letter(r._p.pts[key]); return (g ? g.l + " " + fmt(g.p, 1) + " | " : "") + vsBase(r._p[key]); }
   function cellValue(r, m) {
     if (m.key === "score") return { v: fmt(100 * r._p.score, 0), sub: fmt(r.avgFps) + " FPS" };
-    if (m.key === "gpa") return { v: fmt(r._p.gpa, 1), sub: PARTS.map(function (k) { var g = grade(r._p[k]); return g ? g.l : "-"; }).join(" ") };
-    if (m.key === "speed") return { v: fmt(r.avgFps), sub: withGrade(r._p.speed) };
-    if (m.key === "lows") return { v: fmt(r.low1P99), sub: withGrade(r._p.lows) };
-    if (m.key === "warm") return { v: r.warmupSeconds == null ? "-" : fmt(r.warmupSeconds, 0) + " s", sub: r._p.warm == null ? "not measured" : withGrade(r._p.warm) };
-    return { v: fmt(r.stutterMsPerMin, 0) + " ms", sub: withGrade(r._p.smooth) };
+    if (m.key === "gpa") return { v: fmt(r._p.gpa, 1), sub: PARTS.map(function (k) { var g = letter(r._p.pts[k]); return g ? g.l : "-"; }).join(" ") };
+    if (m.key === "speed") return { v: fmt(r.avgFps), sub: withGrade(r, "speed") };
+    if (m.key === "lows") return { v: fmt(r.low1P99), sub: withGrade(r, "lows") };
+    if (m.key === "warm") return { v: r.warmupSeconds == null ? "-" : fmt(r.warmupSeconds, 0) + " s", sub: r._p.warm == null ? "not measured" : withGrade(r, "warm") };
+    return { v: fmt(r.stutterMsPerMin, 0) + " ms", sub: withGrade(r, "smooth") };
   }
 
   function renderMatrix(order, clients, bests, m, hws) {

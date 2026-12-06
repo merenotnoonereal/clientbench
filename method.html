@@ -99,25 +99,26 @@
   </ul>
   <p>The scene score is speed<sup>0.4</sup> &times; 1% lows<sup>0.4</sup> &times; smoothness<sup>0.2</sup> &times; 100. Each ratio is capped between a quarter and four times vanilla, so one broken scene can't decide everything. The client's score is the geometric mean of its scene scores, so doubling FPS in one scene counts as much as doubling it in any other. Vanilla scores exactly 100.</p>
   <h3>Grades and GPA</h3>
-  <p>Every metric also gets a letter grade, from how it compares with vanilla on the same machine. Speed and 1% lows use the same ratio as the score. Smoothness uses the stutter-time ratio above. Warm-up uses (vanilla's warm-up + 10) divided by (the client's warm-up + 10), in seconds, so a few seconds either way don't change a grade.</p>
+  <p>Every metric also gets a grade, on a curve. Speed and 1% lows use the same ratio to vanilla as the score, smoothness uses the stutter-time ratio above, and warm-up uses (vanilla's warm-up + 10) divided by (the client's warm-up + 10), in seconds. For each metric, the field is the geometric mean of that ratio over every client on the same machine, vanilla included. A client exactly at the field gets 2.5 points. Every doubling above the field adds 2.5 points and every halving takes 2.5 away, so the points are 2.5 + 2.5 &times; log<sub>2</sub>(ratio / field), kept between 0 and 4.5. Nobody can get more than 4.5, however far ahead they are.</p>
   <div class="tablebox"><table>
-    <thead><tr><th>Grade</th><th>Compared with vanilla</th><th>Points</th></tr></thead>
+    <thead><tr><th>Grade</th><th>Points</th><th>Compared with the field</th></tr></thead>
     <tbody>
-      <tr><td>A+</td><td class="num">2.5 times or better</td><td class="num">4.3</td></tr>
-      <tr><td>A</td><td class="num">2 times</td><td class="num">4.0</td></tr>
-      <tr><td>A-</td><td class="num">1.7 times</td><td class="num">3.7</td></tr>
-      <tr><td>B+</td><td class="num">1.45 times</td><td class="num">3.3</td></tr>
-      <tr><td>B</td><td class="num">1.25 times</td><td class="num">3.0</td></tr>
-      <tr><td>B-</td><td class="num">1.1 times</td><td class="num">2.7</td></tr>
-      <tr><td>C+</td><td class="num">1.03 times</td><td class="num">2.3</td></tr>
-      <tr><td>C</td><td class="num">the same as vanilla (0.97 to 1.03 times)</td><td class="num">2.0</td></tr>
-      <tr><td>C-</td><td class="num">0.9 times</td><td class="num">1.7</td></tr>
-      <tr><td>D+</td><td class="num">0.8 times</td><td class="num">1.3</td></tr>
-      <tr><td>D</td><td class="num">0.7 times</td><td class="num">1.0</td></tr>
-      <tr><td>F</td><td class="num">below 0.7 times</td><td class="num">0</td></tr>
+      <tr><td>A+</td><td class="num">4.15 to 4.5</td><td class="num">1.58 times or more</td></tr>
+      <tr><td>A</td><td class="num">3.85</td><td class="num">1.45 times</td></tr>
+      <tr><td>A-</td><td class="num">3.5</td><td class="num">1.32 times</td></tr>
+      <tr><td>B+</td><td class="num">3.15</td><td class="num">1.2 times</td></tr>
+      <tr><td>B</td><td class="num">2.85</td><td class="num">1.1 times</td></tr>
+      <tr><td>B-</td><td class="num">2.5</td><td class="num">the field</td></tr>
+      <tr><td>C+</td><td class="num">2.15</td><td class="num">0.91 times</td></tr>
+      <tr><td>C</td><td class="num">1.85</td><td class="num">0.84 times</td></tr>
+      <tr><td>C-</td><td class="num">1.5</td><td class="num">0.76 times</td></tr>
+      <tr><td>D+</td><td class="num">1.15</td><td class="num">0.69 times</td></tr>
+      <tr><td>D</td><td class="num">0.85</td><td class="num">0.63 times</td></tr>
+      <tr><td>D-</td><td class="num">0.5</td><td class="num">0.57 times</td></tr>
+      <tr><td>F</td><td class="num">below 0.5</td><td class="num">less than 0.57 times</td></tr>
     </tbody>
   </table></div>
-  <p>The <b>GPA</b> is the average of the four grade points: speed, 1% lows, smoothness and warm-up. Warm-up counts in the GPA but not in the score, because the score describes how the game runs once it's ready, and the GPA describes the whole experience.</p>
+  <p>The <b>GPA</b> is the average of the four points: speed, 1% lows, smoothness and warm-up, from 0 to 4.5. Because grades are on a curve, they can change when another client is added to the same machine. The score doesn't: it only compares a client with vanilla. Warm-up counts in the GPA but not in the score, because the score describes how the game runs once it's ready, and the GPA describes the whole experience.</p>
   <p>Scenes without a vanilla run on that machine get no score. World generation isn't an FPS test and isn't part of the score. Every number in the formula comes from the published raw data, so anyone can recompute it.</p>
 
   <h2>9. Visual-parity check</h2>
@@ -132,7 +133,7 @@
   <h2>12. Changes to this method</h2>
   <p>The method is versioned, and every change is listed in the public repository with the reason for it. Results from different method versions are never mixed in one table.</p>
   <ul>
-    <li><b>0.3</b>: Every client is measured after its frame rate levels out, instead of 25 seconds after joining. Some clients were still warming up at 25 seconds, which made their results look worse than their real speed. Warm-up time is now its own metric. Letter grades and a GPA were added. The terrain routes wait 90 seconds at their start. Every client was measured again.</li>
+    <li><b>0.3</b>: Every client is measured after its frame rate levels out, instead of 25 seconds after joining. Some clients were still warming up at 25 seconds, which made their results look worse than their real speed. Warm-up time is now its own metric. Grades on a curve (the field average is a B-, capped at 4.5) and a GPA were added. The terrain routes wait 90 seconds at their start. Every client was measured again.</li>
     <li><b>0.2</b>: The score is now measured against vanilla on the same machine instead of against the fastest client tested, so it no longer depends on the hardware or on which other clients happen to be listed. 1% lows and stutters are part of every score. Stutters only count when they can be seen (section 7). Vanilla and a mods-only setup (Sodium, Lithium, FerriteCore without a client) were added as reference rows. All earlier results were recalculated from their raw frame times.</li>
     <li><b>0.1</b>: First version.</li>
   </ul>
