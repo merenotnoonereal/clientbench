@@ -10,8 +10,8 @@ Key facts:
 - Score: 100 means the same as vanilla on the same machine. Score = 100 x speed^0.4 x 1% lows^0.4 x smoothness^0.2, each a ratio against vanilla in the same scene, combined over all scenes with a geometric mean.
 - Grades: each metric gets a letter grade on a curve against every client tested on that machine. The field average is a B-, and the GPA runs from 0 to 4.5.
 - Scenes: crowd, NPC, particles, entity stress, sky, standing still, terrain walk, terrain flight and world generation, on Minecraft 26.3.
-- Each client uses the graphics backend its own launcher picks on the test machine.
-- Current results (2026-12-05, Ryzen 5 4500 and RTX 5060, 5 runs per client per scene): Patchwork 192, Sodium pack 143, OneClient 116, vanilla 100. The results page and data file below are always the current source.
+- Each client uses the graphics backend its own launcher picks on the test machine (Vulkan for all except Lunar Client, which uses OpenGL).
+- Current results (2026-12-06, Ryzen 5 4500 and RTX 5060, 5 runs per client per scene): Patchwork 192, Lunar Client 172, Sodium pack 143, OneClient 116, vanilla 100. The results page and data file below are always the current source.
 
 ## Pages
 

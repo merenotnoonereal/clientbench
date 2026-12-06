@@ -46,7 +46,8 @@
     <li>Day/night cycle, weather, mob spawning, random ticks and fire spread are off.</li>
     <li>Entities come from a fixed script, not natural spawning.</li>
     <li>Each test profile ships its own <code>options.txt</code>: render distance, simulation distance, graphics mode, VSync off and no frame cap. For clients that ignore that file, there's a settings checklist with a screenshot.</li>
-    <li>Every client uses the graphics backend its own launcher picks on the test machine. On the Ryzen 5 4500 and RTX 5060 machine, every client ran on Vulkan.</li>
+    <li>Every client uses the graphics backend its own launcher picks on the test machine. On the Ryzen 5 4500 and RTX 5060 machine, every client ran on Vulkan except Lunar Client, which picks OpenGL on its own and doesn't start on 26.3 when Vulkan is chosen.</li>
+    <li>Clients that keep their own copy of the game settings, like Lunar Client, are run from a clean game folder, so a player's own settings, resource packs and mod configs never affect the result.</li>
   </ul>
 
   <h2 id="worlds">5. Test worlds</h2>
