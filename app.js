@@ -66,8 +66,10 @@
     return '<td class="num grade-cell">' + (g ? '<b class="grade g-' + g.l.charAt(0) + '">' + g.l + "</b>" : "-") + '<span class="sub">' + sub + "</span></td>";
   }
   function vsBase(q) { return q == null ? "-" : (q >= 1 ? "+" : "") + fmt((q - 1) * 100, 0) + "%"; }
+  var LINKS = D.links || {};
   function clientCell(r) {
-    return esc(r.client) +
+    var link = LINKS[r.client];
+    return (link ? '<a class="client-link" href="' + esc(link) + '">' + esc(r.client) + "</a>" : esc(r.client)) +
       (r.selfMade ? '<span class="tag self" title="Made by this site\'s maintainer">maintainer\'s client</span>' : "") +
       (r.baseline ? '<span class="tag" title="Every score is measured against this">baseline</span>' : "") +
       (r.pack ? '<span class="tag" title="Mods anyone can install, without a client">mods only</span>' : "") +

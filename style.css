@@ -156,3 +156,4 @@ td.grade-cell .grade { font-family: var(--serif); font-size: 16px; font-weight: 
 .grade.g-A { color: var(--good); }
 .grade.g-D, .grade.g-F { color: var(--bad); }
 td.gpa { font-weight: 700; }
+a.client-link { color: var(--ink); }
