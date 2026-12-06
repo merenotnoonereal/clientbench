@@ -1,0 +1,32 @@
+# ClientBench
+
+> Open, reproducible FPS and frame-time benchmarks for Minecraft: Java Edition clients. Every client is tested in the same scenes with the same settings, compared with unmodified vanilla Minecraft on the same computer, and every result links to its raw frame times.
+
+ClientBench is run by the developer of Patchwork, one of the clients tested. Patchwork results are labeled "maintainer's client" and get exactly the same tests as every other client, including the ones it loses. The site has no ads and no affiliate links, and it doesn't sell anything.
+
+Key facts:
+
+- Method version: 0.3. Each client is measured after its frame rate levels out, and the time that takes is reported separately as warm-up time.
+- Score: 100 means the same as vanilla on the same machine. Score = 100 x speed^0.4 x 1% lows^0.4 x smoothness^0.2, each a ratio against vanilla in the same scene, combined over all scenes with a geometric mean.
+- Grades: each metric gets a letter grade on a curve against every client tested on that machine. The field average is a B-, and the GPA runs from 0 to 4.5.
+- Scenes: crowd, NPC, particles, entity stress, sky, standing still, terrain walk, terrain flight and world generation, on Minecraft 26.3.
+- Each client uses the graphics backend its own launcher picks on the test machine.
+- Current results (2026-12-05, Ryzen 5 4500 and RTX 5060, 5 runs per client per scene): Patchwork 192, Sodium pack 143, OneClient 116, vanilla 100. The results page and data file below are always the current source.
+
+## Pages
+
+- [Results](https://clientbench.org/): leaderboard by machine, with scores, grades, GPA and per-scene results
+- [Method](https://clientbench.org/method.html): how every number is produced, the scenes, the score formula, grading and the changelog
+- [Contribute](https://clientbench.org/contribute.html): how to run the tests on your own computer and submit results
+- [About](https://clientbench.org/about.html): who runs the site, corrections, privacy and contact
+
+## Data
+
+- [Results data](https://clientbench.org/data/results.js): every published result in one JavaScript file (window.CLIENTBENCH), with links to the raw data
+- [Raw results, method 0.3](https://github.com/merenotnoonereal/clientbench/releases/tag/results-26.3-v0.3): frame times for every run, with SHA256 checksums
+- [Test worlds](https://github.com/merenotnoonereal/clientbench/releases/tag/worlds-26.3): the world saves used for every scene, with checksums
+
+## Optional
+
+- [Source and harness](https://github.com/merenotnoonereal/clientbench): the site and the scripts used to measure
+- Contact: contact@clientbench.org
