@@ -157,3 +157,11 @@ td.grade-cell .grade { font-family: var(--serif); font-size: 16px; font-weight: 
 .grade.g-D, .grade.g-F { color: var(--bad); }
 td.gpa { font-weight: 700; }
 a.client-link { color: var(--ink); }
+table.static th { cursor: default; }
+ul.cols { columns: 2; column-gap: 32px; }
+@media (max-width: 640px) { ul.cols { columns: 1; } }
+table.static .who, table.static th:nth-child(2) .who { text-align: left; }
+table.static td.who { text-align: left; }
+ul.cols li { break-inside: avoid; }
+ul.cols > li:first-child { margin-top: 0; }
+table.static th:has(.who) { text-align: left; }
