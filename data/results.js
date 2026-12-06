@@ -1,5 +1,5 @@
 window.CLIENTBENCH = {
-  methodVersion: "0.3 (draft)",
+  methodVersion: "0.3",
   weights: { speed: 0.4, lows: 0.4, smooth: 0.2 },
   stutterFloor: 100,
   warmupFloor: 10,

@@ -19,7 +19,7 @@
 
 <main><div class="wrap">
   <h1>Method</h1>
-  <p class="lede">How every number on this site is produced. Version 0.3 (draft). Every result links back to the method version it was measured with.</p>
+  <p class="lede">How every number on this site is produced. Version 0.3. Every result links back to the method version it was measured with.</p>
 
   <h2>1. No client is modified</h2>
   <p>We never inject code into, patch or mod any client we test. Many clients forbid tampering, and a modified client isn't what players actually run. Everything below works the same with any unmodified client.</p>
@@ -45,6 +45,7 @@
     <li>Day/night cycle, weather, mob spawning, random ticks and fire spread are off.</li>
     <li>Entities come from a fixed script, not natural spawning.</li>
     <li>Each test profile ships its own <code>options.txt</code>: render distance, simulation distance, graphics mode, VSync off and no frame cap. For clients that ignore that file, there's a settings checklist with a screenshot.</li>
+    <li>Every client uses the graphics backend its own launcher picks on the test machine. On the Ryzen 5 4500 and RTX 5060 machine, every client ran on Vulkan.</li>
   </ul>
 
   <h2 id="worlds">5. Test worlds</h2>
@@ -133,7 +134,7 @@
   <h2>12. Changes to this method</h2>
   <p>The method is versioned, and every change is listed in the public repository with the reason for it. Results from different method versions are never mixed in one table.</p>
   <ul>
-    <li><b>0.3</b>: Every client is measured after its frame rate levels out, instead of 25 seconds after joining. Some clients were still warming up at 25 seconds, which made their results look worse than their real speed. Warm-up time is now its own metric. Grades on a curve (the field average is a B-, capped at 4.5) and a GPA were added. The terrain routes wait 90 seconds at their start. Every client was measured again.</li>
+    <li><b>0.3</b>: Every client is measured after its frame rate levels out, instead of 25 seconds after joining. Some clients were still warming up at 25 seconds, which made their results look worse than their real speed. Warm-up time is now its own metric. Grades on a curve (the field average is a B-, capped at 4.5) and a GPA were added. The terrain routes wait 90 seconds at their start. Patchwork and the Sodium pack had been run on OpenGL by mistake, and now use Vulkan like their launchers do. Every client was measured again.</li>
     <li><b>0.2</b>: The score is now measured against vanilla on the same machine instead of against the fastest client tested, so it no longer depends on the hardware or on which other clients happen to be listed. 1% lows and stutters are part of every score. Stutters only count when they can be seen (section 7). Vanilla and a mods-only setup (Sodium, Lithium, FerriteCore without a client) were added as reference rows. All earlier results were recalculated from their raw frame times.</li>
     <li><b>0.1</b>: First version.</li>
   </ul>
