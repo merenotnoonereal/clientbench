@@ -19,7 +19,7 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Which is faster, Patchwork or Lunar Client?", "acceptedAnswer": {"@type": "Answer", "text": "Overall, Patchwork scores 192 against 172 for Lunar Client (vanilla is 100). Patchwork is faster in terrain flight, standing still, crowd and NPC. Lunar Client is faster in entity stress and particles. Terrain walk and sky are too close to call."}}, {"@type": "Question", "name": "How were Patchwork and Lunar Client tested?", "acceptedAnswer": {"@type": "Answer", "text": "Both ran the same frozen world on Minecraft 26.3 with an identical server-driven camera path on the same PC. Frame times were captured outside the game, 5 measured passes per scene after warm-up, and the median is reported."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Which is faster, Patchwork or Lunar Client?", "acceptedAnswer": {"@type": "Answer", "text": "Patchwork scores 192 against 172 for Lunar Client (vanilla is 100). Patchwork has the higher average FPS in terrain flight, standing still, crowd and NPC. Lunar Client has the higher average FPS in entity stress and particles. Too close to call on average FPS: terrain walk and sky."}}, {"@type": "Question", "name": "How were Patchwork and Lunar Client tested?", "acceptedAnswer": {"@type": "Answer", "text": "Both ran the same frozen world on Minecraft 26.3 with an identical server-driven camera path on the same PC. Frame times were captured outside the game, 5 measured passes per scene after warm-up, and the median is reported."}}]}</script>
 </head>
 <body>
 <header class="site"><div class="wrap">
@@ -51,8 +51,12 @@
 </tbody></table></div>
   <p class="legend">Average FPS, median of 5 runs on Minecraft 26.3 after the frame rate levelled out, with the average of the slowest 1% of frames under it. "Too close to call" means the 95% confidence intervals overlap. <a href="/method.html">How it's measured</a>.</p>
   <h2>Where each one wins</h2>
-  <p>Patchwork is faster in terrain flight, standing still, crowd and NPC. Lunar Client is faster in entity stress and particles. Terrain walk and sky are too close to call.</p>
-  <p>Overall, Patchwork scores 192 against 172 for Lunar Client (vanilla is 100). These results come from one test PC so far, so your hardware may differ. <a href="/contribute.html">Run the test on yours</a>.</p>
+  <ul>
+    <li><b>Higher score:</b> Patchwork, 192 against 172 (vanilla is 100).</li>
+    <li><b>Higher average FPS in terrain flight, standing still, crowd and NPC:</b> Patchwork.</li>
+    <li><b>Higher average FPS in entity stress and particles:</b> Lunar Client.</li>
+    <li><b>Too close to call on average FPS:</b> terrain walk and sky.</li>
+  </ul>
   <p>More: <a class="client-link" href="/clients/patchwork.html">Patchwork</a> on its own, <a class="client-link" href="/clients/lunar-client.html">Lunar Client</a> on its own, or the <a href="/best-minecraft-client.html">full ranking</a>.</p>
 
 </div></main>
