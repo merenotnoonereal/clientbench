@@ -12,7 +12,7 @@ Minecraft 26.3, method 0.3. One machine so far: AMD Ryzen 5 4500, NVIDIA GeForce
 
 | # | Client | Score | Avg FPS vs vanilla | 1% low vs vanilla | Stutter time vs vanilla |
 |---|--------|------:|------:|------:|------:|
-| 1 | Patchwork 0.7.13 (maintainer's client) | 192 | +93% | +114% | +54% |
+| 1 | Patchwork 0.7.14 (maintainer's client) | 213 | +121% | +128% | +73% |
 | 2 | Lunar Client 2.23.29 | 172 | +108% | +66% | +26% |
 | 3 | Sodium pack (Sodium 0.9.3, Lithium, FerriteCore) | 143 | +41% | +53% | +30% |
 | 4 | OneClient 2.14.0 | 116 | +32% | +11% | -5% |

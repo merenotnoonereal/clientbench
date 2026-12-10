@@ -19,7 +19,7 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Which is faster, Patchwork or OneClient?", "acceptedAnswer": {"@type": "Answer", "text": "Patchwork scores 192 against 116 for OneClient (vanilla is 100). Patchwork has the higher average FPS in crowd, NPC, entity stress and particles. OneClient has the higher average FPS in terrain flight, terrain walk and standing still. Too close to call on average FPS: sky."}}, {"@type": "Question", "name": "How were Patchwork and OneClient tested?", "acceptedAnswer": {"@type": "Answer", "text": "Both ran the same frozen world on Minecraft 26.3 with an identical server-driven camera path on the same PC. Frame times were captured outside the game, 5 measured passes per scene after warm-up, and the median is reported."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Which is faster, Patchwork or OneClient?", "acceptedAnswer": {"@type": "Answer", "text": "Patchwork scores 213 against 116 for OneClient (vanilla is 100). Patchwork has the higher average FPS in crowd, NPC, entity stress and particles. OneClient has the higher average FPS in terrain flight, terrain walk and standing still. Too close to call on average FPS: sky."}}, {"@type": "Question", "name": "How were Patchwork and OneClient tested?", "acceptedAnswer": {"@type": "Answer", "text": "Both ran the same frozen world on Minecraft 26.3 with an identical server-driven camera path on the same PC. Frame times were captured outside the game, 5 measured passes per scene after warm-up, and the median is reported."}}]}</script>
 </head>
 <body>
 <header class="site"><div class="wrap">
@@ -35,24 +35,24 @@
 
 <main><div class="wrap">
   <h1>Patchwork vs OneClient: FPS comparison</h1>
-<p class="lede"><b>Patchwork</b> scores higher overall (192 against 116). Patchwork has the higher average FPS in 4 of 8 scenes, OneClient in 3, and 1 is too close to call.</p>
+<p class="lede"><b>Patchwork</b> scores higher overall (213 against 116). Patchwork has the higher average FPS in 4 of 8 scenes, OneClient in 3, and 1 is too close to call.</p>
 <p class="muted">ClientBench is run by the developer of Patchwork. Patchwork gets exactly the same tests as every other client, including the ones it loses, and every number links to its raw frame times on the <a href="/">results page</a>.</p>
   <h2>AMD Ryzen 5 4500 + NVIDIA GeForce RTX 5060 with 16 GB RAM</h2>
-  <p>Score: <a class="client-link" href="/clients/patchwork.html">Patchwork</a> <b>192</b>, <a class="client-link" href="/clients/oneclient.html">OneClient</a> <b>116</b> (vanilla is 100). GPA: 3.4 and 1.8.</p>
+  <p>Score: <a class="client-link" href="/clients/patchwork.html">Patchwork</a> <b>213</b>, <a class="client-link" href="/clients/oneclient.html">OneClient</a> <b>116</b> (vanilla is 100). GPA: 3.6 and 1.7.</p>
 <div class="tablebox"><table class="static"><thead><tr><th>Scene</th><th><a class="client-link" href="/clients/patchwork.html">Patchwork</a></th><th><a class="client-link" href="/clients/oneclient.html">OneClient</a></th><th>Faster</th></tr></thead><tbody>
-<tr><td>Terrain flight</td><td class="num">547.2<span class="sub">1% low 119.2</span></td><td class="num best">589.8<span class="sub">1% low 96.6</span></td><td>OneClient +8%</td></tr>
-<tr><td>Terrain walk</td><td class="num">831.1<span class="sub">1% low 186.3</span></td><td class="num best">1030.1<span class="sub">1% low 127.6</span></td><td>OneClient +24%</td></tr>
-<tr><td>Standing still</td><td class="num">751.7<span class="sub">1% low 543.8</span></td><td class="num best">899.1<span class="sub">1% low 310.9</span></td><td>OneClient +20%</td></tr>
-<tr><td>Sky</td><td class="num">1757.1<span class="sub">1% low 125.6</span></td><td class="num">1798.3<span class="sub">1% low 89.1</span></td><td>tie</td></tr>
-<tr><td>Crowd</td><td class="num best">395.8<span class="sub">1% low 275.6</span></td><td class="num">137.7<span class="sub">1% low 85.9</span></td><td>Patchwork +187%</td></tr>
-<tr><td>NPC</td><td class="num best">401.1<span class="sub">1% low 275.4</span></td><td class="num">121.5<span class="sub">1% low 79.2</span></td><td>Patchwork +230%</td></tr>
-<tr><td>Entity stress</td><td class="num best">263.5<span class="sub">1% low 188.4</span></td><td class="num">89.0<span class="sub">1% low 58.7</span></td><td>Patchwork +196%</td></tr>
-<tr><td>Particles</td><td class="num best">299.7<span class="sub">1% low 145.2</span></td><td class="num">251.8<span class="sub">1% low 111.2</span></td><td>Patchwork +19%</td></tr>
+<tr><td>Terrain flight</td><td class="num">535.6<span class="sub">1% low 113.9</span></td><td class="num best">589.8<span class="sub">1% low 96.6</span></td><td>OneClient +10%</td></tr>
+<tr><td>Terrain walk</td><td class="num">836.9<span class="sub">1% low 198.2</span></td><td class="num best">1030.1<span class="sub">1% low 127.6</span></td><td>OneClient +23%</td></tr>
+<tr><td>Standing still</td><td class="num">756.3<span class="sub">1% low 550.0</span></td><td class="num best">899.1<span class="sub">1% low 310.9</span></td><td>OneClient +19%</td></tr>
+<tr><td>Sky</td><td class="num">1629.8<span class="sub">1% low 224.7</span></td><td class="num">1798.3<span class="sub">1% low 89.1</span></td><td>tie</td></tr>
+<tr><td>Crowd</td><td class="num best">467.1<span class="sub">1% low 325.2</span></td><td class="num">137.7<span class="sub">1% low 85.9</span></td><td>Patchwork +239%</td></tr>
+<tr><td>NPC</td><td class="num best">471.3<span class="sub">1% low 347.4</span></td><td class="num">121.5<span class="sub">1% low 79.2</span></td><td>Patchwork +288%</td></tr>
+<tr><td>Entity stress</td><td class="num best">297.6<span class="sub">1% low 201.5</span></td><td class="num">89.0<span class="sub">1% low 58.7</span></td><td>Patchwork +234%</td></tr>
+<tr><td>Particles</td><td class="num best">601.5<span class="sub">1% low 178.3</span></td><td class="num">251.8<span class="sub">1% low 111.2</span></td><td>Patchwork +139%</td></tr>
 </tbody></table></div>
   <p class="legend">Average FPS, median of 5 runs on Minecraft 26.3 after the frame rate levelled out, with the average of the slowest 1% of frames under it. "Too close to call" means the 95% confidence intervals overlap. <a href="/method.html">How it's measured</a>.</p>
   <h2>Where each one wins</h2>
   <ul>
-    <li><b>Higher score:</b> Patchwork, 192 against 116 (vanilla is 100).</li>
+    <li><b>Higher score:</b> Patchwork, 213 against 116 (vanilla is 100).</li>
     <li><b>Higher average FPS in crowd, NPC, entity stress and particles:</b> Patchwork.</li>
     <li><b>Higher average FPS in terrain flight, terrain walk and standing still:</b> OneClient.</li>
     <li><b>Too close to call on average FPS:</b> sky.</li>

@@ -19,7 +19,7 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Which is faster, Patchwork or Sodium pack?", "acceptedAnswer": {"@type": "Answer", "text": "Patchwork scores 192 against 143 for Sodium pack (vanilla is 100). Patchwork has the higher average FPS in terrain flight, crowd, NPC, entity stress and particles. Too close to call on average FPS: terrain walk, standing still and sky."}}, {"@type": "Question", "name": "How were Patchwork and Sodium pack tested?", "acceptedAnswer": {"@type": "Answer", "text": "Both ran the same frozen world on Minecraft 26.3 with an identical server-driven camera path on the same PC. Frame times were captured outside the game, 5 measured passes per scene after warm-up, and the median is reported."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Which is faster, Patchwork or Sodium pack?", "acceptedAnswer": {"@type": "Answer", "text": "Patchwork scores 213 against 143 for Sodium pack (vanilla is 100). Patchwork has the higher average FPS in crowd, NPC, entity stress and particles. Too close to call on average FPS: terrain flight, terrain walk, standing still and sky."}}, {"@type": "Question", "name": "How were Patchwork and Sodium pack tested?", "acceptedAnswer": {"@type": "Answer", "text": "Both ran the same frozen world on Minecraft 26.3 with an identical server-driven camera path on the same PC. Frame times were captured outside the game, 5 measured passes per scene after warm-up, and the median is reported."}}]}</script>
 </head>
 <body>
 <header class="site"><div class="wrap">
@@ -35,26 +35,26 @@
 
 <main><div class="wrap">
   <h1>Patchwork vs Sodium pack: FPS comparison</h1>
-<p class="lede"><b>Patchwork</b> scores higher overall (192 against 143). Patchwork has the higher average FPS in 5 of 8 scenes, Sodium pack in 0, and 3 are too close to call.</p>
+<p class="lede"><b>Patchwork</b> scores higher overall (213 against 143). Patchwork has the higher average FPS in 4 of 8 scenes, Sodium pack in 0, and 4 are too close to call.</p>
 <p class="muted">ClientBench is run by the developer of Patchwork. Patchwork gets exactly the same tests as every other client, including the ones it loses, and every number links to its raw frame times on the <a href="/">results page</a>.</p>
   <h2>AMD Ryzen 5 4500 + NVIDIA GeForce RTX 5060 with 16 GB RAM</h2>
-  <p>Score: <a class="client-link" href="/clients/patchwork.html">Patchwork</a> <b>192</b>, <a class="client-link" href="/clients/sodium-pack.html">Sodium pack</a> <b>143</b> (vanilla is 100). GPA: 3.4 and 2.7.</p>
+  <p>Score: <a class="client-link" href="/clients/patchwork.html">Patchwork</a> <b>213</b>, <a class="client-link" href="/clients/sodium-pack.html">Sodium pack</a> <b>143</b> (vanilla is 100). GPA: 3.6 and 2.7.</p>
 <div class="tablebox"><table class="static"><thead><tr><th>Scene</th><th><a class="client-link" href="/clients/patchwork.html">Patchwork</a></th><th><a class="client-link" href="/clients/sodium-pack.html">Sodium pack</a></th><th>Faster</th></tr></thead><tbody>
-<tr><td>Terrain flight</td><td class="num best">547.2<span class="sub">1% low 119.2</span></td><td class="num">521.0<span class="sub">1% low 108.7</span></td><td>Patchwork +5%</td></tr>
-<tr><td>Terrain walk</td><td class="num">831.1<span class="sub">1% low 186.3</span></td><td class="num">796.8<span class="sub">1% low 168.2</span></td><td>tie</td></tr>
-<tr><td>Standing still</td><td class="num">751.7<span class="sub">1% low 543.8</span></td><td class="num">747.8<span class="sub">1% low 467.1</span></td><td>tie</td></tr>
-<tr><td>Sky</td><td class="num">1757.1<span class="sub">1% low 125.6</span></td><td class="num">1758.1<span class="sub">1% low 129.6</span></td><td>tie</td></tr>
-<tr><td>Crowd</td><td class="num best">395.8<span class="sub">1% low 275.6</span></td><td class="num">187.9<span class="sub">1% low 143.6</span></td><td>Patchwork +111%</td></tr>
-<tr><td>NPC</td><td class="num best">401.1<span class="sub">1% low 275.4</span></td><td class="num">167.7<span class="sub">1% low 130.8</span></td><td>Patchwork +139%</td></tr>
-<tr><td>Entity stress</td><td class="num best">263.5<span class="sub">1% low 188.4</span></td><td class="num">126.2<span class="sub">1% low 101.5</span></td><td>Patchwork +109%</td></tr>
-<tr><td>Particles</td><td class="num best">299.7<span class="sub">1% low 145.2</span></td><td class="num">276.4<span class="sub">1% low 129.7</span></td><td>Patchwork +8%</td></tr>
+<tr><td>Terrain flight</td><td class="num">535.6<span class="sub">1% low 113.9</span></td><td class="num">521.0<span class="sub">1% low 108.7</span></td><td>tie</td></tr>
+<tr><td>Terrain walk</td><td class="num">836.9<span class="sub">1% low 198.2</span></td><td class="num">796.8<span class="sub">1% low 168.2</span></td><td>tie</td></tr>
+<tr><td>Standing still</td><td class="num">756.3<span class="sub">1% low 550.0</span></td><td class="num">747.8<span class="sub">1% low 467.1</span></td><td>tie</td></tr>
+<tr><td>Sky</td><td class="num">1629.8<span class="sub">1% low 224.7</span></td><td class="num">1758.1<span class="sub">1% low 129.6</span></td><td>tie</td></tr>
+<tr><td>Crowd</td><td class="num best">467.1<span class="sub">1% low 325.2</span></td><td class="num">187.9<span class="sub">1% low 143.6</span></td><td>Patchwork +149%</td></tr>
+<tr><td>NPC</td><td class="num best">471.3<span class="sub">1% low 347.4</span></td><td class="num">167.7<span class="sub">1% low 130.8</span></td><td>Patchwork +181%</td></tr>
+<tr><td>Entity stress</td><td class="num best">297.6<span class="sub">1% low 201.5</span></td><td class="num">126.2<span class="sub">1% low 101.5</span></td><td>Patchwork +136%</td></tr>
+<tr><td>Particles</td><td class="num best">601.5<span class="sub">1% low 178.3</span></td><td class="num">276.4<span class="sub">1% low 129.7</span></td><td>Patchwork +118%</td></tr>
 </tbody></table></div>
   <p class="legend">Average FPS, median of 5 runs on Minecraft 26.3 after the frame rate levelled out, with the average of the slowest 1% of frames under it. "Too close to call" means the 95% confidence intervals overlap. <a href="/method.html">How it's measured</a>.</p>
   <h2>Where each one wins</h2>
   <ul>
-    <li><b>Higher score:</b> Patchwork, 192 against 143 (vanilla is 100).</li>
-    <li><b>Higher average FPS in terrain flight, crowd, NPC, entity stress and particles:</b> Patchwork.</li>
-    <li><b>Too close to call on average FPS:</b> terrain walk, standing still and sky.</li>
+    <li><b>Higher score:</b> Patchwork, 213 against 143 (vanilla is 100).</li>
+    <li><b>Higher average FPS in crowd, NPC, entity stress and particles:</b> Patchwork.</li>
+    <li><b>Too close to call on average FPS:</b> terrain flight, terrain walk, standing still and sky.</li>
   </ul>
   <p>More: <a class="client-link" href="/clients/patchwork.html">Patchwork</a> on its own, <a class="client-link" href="/clients/sodium-pack.html">Sodium pack</a> on its own, or the <a href="/best-minecraft-client.html">full ranking</a>.</p>
 
